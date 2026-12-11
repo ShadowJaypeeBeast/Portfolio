@@ -26,7 +26,7 @@
   --ink: #1e1d1b;
   --ink-soft: #55524a;
   --pine: #2f5d53;
-  --pine-dim: #4a7c70;
+  --pine-dim: #3b675d; /* darkened from #4a7c70 to pass WCAG AA contrast */
   --ochre: #b8863b;
   --rule: #d9d2c0;
   --rule-strong: #b9b09a;
@@ -127,6 +127,31 @@
 [data-portfolio-theme="ember"][data-theme="dark"] .hero__name {
   font-style: normal;
   letter-spacing: 0.01em;
+}
+
+/* Control Room — steel grey, black and alarm red, Inter Tight + Inter.
+   From Jaymar Alebin's IT portfolio (jaypee.nibela.cc). */
+[data-portfolio-theme="control-room"][data-theme="dark"] {
+  --paper: #16191c;
+  --paper-dim: #1f2327;
+  --ink: #eef1f3;
+  --ink-soft: #a3adb5;
+  --pine: #ff4a3d;
+  --pine-dim: #ff6a5f;
+  --ochre: #4fd07a;
+  --rule: #30363c;
+  --rule-strong: #4a535b;
+  --serif: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+[data-portfolio-theme="control-room"][data-theme="dark"] .hero__name {
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+[data-portfolio-theme="control-room"][data-theme="dark"] .project,
+[data-portfolio-theme="control-room"][data-theme="dark"] .timeline__item {
+  border-radius: 12px;
 }
 
 /* =========================================================================

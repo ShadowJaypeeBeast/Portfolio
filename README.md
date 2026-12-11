@@ -1,105 +1,126 @@
-# Portfolio with admin panel
+# Jay's Free Online Portfolio Templates
 
-A personal portfolio site with a password-protected `/admin` page for
-editing everything — text, projects, resume, photo, contact info, design —
-through forms. No code editing needed for day-to-day updates.
+Build and host online portfolios and CVs for lots of people from one server.
+Each person signs up, fills in a form with a live preview, picks a theme, and
+gets their own page at `/u/their-name/`.
 
-- `server.js` runs a small Express server.
-- Your content lives in `data/content.json` (a JSON file acting as the
-  database) and uploads land in `public/uploads/`.
-- The public site fetches and renders that content; `/admin` is where you
-  edit it.
+Free and open source under the [MIT licence](LICENSE). Run your own copy, or
+use the hosted version from [Beastlys Studios](https://beastlys.net).
 
-## Setup
+![The editor with live preview](docs/editor.png)
 
-```
+## Features
+
+- **Accounts for many people.** Public sign-up with owner approval, or sign-ups turned off.
+- **Paid hosting built in.** The owner sets a "paid until" date per account. A site is public only while it's approved and paid up, and goes offline by itself when the date passes. The content is kept.
+- **Form editor with live preview.** Desktop and mobile preview. Nothing goes public until you save.
+- **Six themes:** Ledger, Nova, Prism, Monochrome, Ember and Control Room. Visitors can switch between light and dark mode.
+- **Sections:** about, photo, skills (text or bars), projects with images or video, testimonials, work history, education, a downloadable CV PDF, custom sections and contact links.
+- **CV autofill.** Upload a PDF CV to fill in a first draft.
+- **Static export.** Download your site as a zip that runs on any static host, or straight from your computer.
+- **Self-hosted fonts.** No requests to Google Fonts or other CDNs.
+- **Accessible:** checked with axe-core against WCAG 2.2 AA in light and dark mode, keyboard-friendly, labelled controls.
+
+## Security
+
+Many people share one site, so one person's page must never be able to attack
+another's account. The main protections:
+
+- Passwords hashed with scrypt; sessions in HttpOnly, SameSite cookies; login rate limits.
+- Optional two-factor login (TOTP) for the owner.
+- Content Security Policy with a fresh nonce on every page, so text in someone's portfolio can't run as a script.
+- Every save is cleaned on the server: only `http(s)` and `mailto` links, media only from the person's own upload folder, fixed choices for themes and layouts.
+- Uploads go into a folder per person, with allowed file types only (no SVG), a size limit per file and a storage quota per person.
+- Cross-site POST requests are refused.
+
+`npm test` runs an end-to-end check of sign-up, approval, payment dates, uploads and these protections.
+
+## Quick start
+
+```bash
 npm install
-cp .env.example .env
-```
-
-Open `.env` and set `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and `SESSION_SECRET`
-(any long random string). Never commit `.env`.
-
-**Optional — two-factor login:** run `node scripts/generate-2fa-secret.js`,
-scan the printed QR code with an authenticator app (Google Authenticator,
-Authy, 1Password, etc.), then put the secret it gives you into `.env` as
-`ADMIN_TOTP_SECRET` and restart. Leave it blank to skip 2FA entirely.
-
-Start it:
-```
+cp .env.example .env    # set ADMIN_USERNAME and ADMIN_PASSWORD
 npm start
 ```
-Site: `http://localhost:3000` — Admin: `http://localhost:3000/admin`
 
-## Using the admin
+Open `http://localhost:3000`. Log in at `/admin` with the owner account from
+`.env`. Customer accounts are managed at `/admin/accounts`.
 
-Every section of the site (Design, Hero, About, Projects, Testimonials,
-Resume, Education, Additional sections, Contact, Footer) has its own panel
-with self-explanatory fields and inline hints. A few things worth knowing:
+## Settings
 
-- **Save changes** writes to the live site immediately — no restart needed.
-- **Live preview** (top bar) shows your actual site updating as you type,
-  including unsaved edits — nothing publishes until you hit Save.
-- Sections with a **"Show on site"** switch (About, Projects, Resume,
-  Education, Testimonials, custom sections) can be hidden without deleting
-  their content.
-- **Design panel**: color theme, font, layout (top nav or sidebar), and
-  background effect (starfield/particles/none) are all independent
-  settings you can mix freely.
-- **About → Photo**: upload an image or leave it blank for initials; set
-  its size/shape, and show it in About, the Hero, both, or nowhere.
-- **Résumé PDF autofill**: after uploading a PDF, a button appears that
-  tries to fill in your bio/skills/work history from it. Best-effort —
-  works well on simple, text-based résumés with clear section headers;
-  always review before saving.
-- Repeatable lists (projects, work history, links, testimonials, etc.) use
-  `+ Add` and per-row ↑ ↓ ✕ controls.
-- Sessions last 8 hours; use **Log out** on shared computers.
+All settings are environment variables. See [.env.example](.env.example) for the full list.
 
-## Contact form
+| Setting | What it does |
+|---|---|
+| `ADMIN_USERNAME`, `ADMIN_PASSWORD` | Create the owner account on first start |
+| `ADMIN_RESET=true` | Reset the owner password from `ADMIN_PASSWORD` on the next start |
+| `ADMIN_TOTP_SECRET` | Turns on two-factor login for the owner (`node scripts/generate-2fa-secret.js`) |
+| `SIGNUPS` | `approval` (default) or `closed` |
+| `SERVICE_NAME`, `HOST_NAME`, `HOST_URL` | Branding on the home page |
+| `PRICE_NOTE`, `CONTACT_EMAIL` | Shown to visitors and customers |
+| `HOME_PAGE=owner` | Show the owner's portfolio at `/` instead of the service home page |
+| `MAX_UPLOAD_MB`, `USER_QUOTA_MB` | Upload limits (0 = no limit) |
+| `DATA_DIR`, `UPLOADS_DIR` | Where accounts, content and uploads are stored (default `data/` and `public/uploads/`) |
 
-Opens the visitor's email client, pre-filled — no backend needed. To
-receive submissions directly instead, wire up a service like
-[Formspree](https://formspree.io) and swap the handler in
-`public/script.js` (`handleContactForm`).
+## Running a paid service
 
-## Exporting a static copy
+1. A customer signs up and builds their site. Their page stays private.
+2. They pay you however you like (your shop, Stripe, GCash, bank transfer).
+3. In **Accounts**, click **Approve**, then **+1 Month** or **+1 Year** (or pick a date).
+4. Their site is live at `/u/their-name/` until that date. Renew by adding more time.
 
-**"Export static site ↓"** (admin top bar) downloads a self-contained
-`.zip` — plain HTML/CSS/JS with your content baked in, no server required.
-Drop it on Netlify (drag onto app.netlify.com/drop), Vercel (`vercel
-deploy`), GitHub Pages, or any static host. It's a snapshot of your last
-**saved** version — re-export for an updated copy.
+You can also suspend accounts, reset passwords (you get a one-time temporary
+password to pass on) and delete accounts.
 
-## Deploying the full app
+## Hosting
 
-Needs a host that runs a **persistent Node process with a writable disk**
-(not static/serverless):
+Needs Node.js 18+ and a writable disk. Accounts live in `data/`, uploads in
+`public/uploads/`; back up both.
 
-- **VPS / Pterodactyl**: `npm install && npm start` (use `pm2`/systemd to
-  keep it running), or build the included `Dockerfile`. Both keep
-  persistent storage by default, so `data/` and `public/uploads/` survive
-  restarts.
-- **Render / Railway / Fly.io**: connect your GitHub repo, build command
-  `npm install`, start command `npm start`, set your `.env` values as
-  environment variables. Use their persistent disk/volume feature, or
-  saved edits can vanish on redeploy.
-- **Netlify / Vercel don't fit as-is** — they're serverless/static, with
-  no writable disk or long-running process, so saves and uploads won't
-  persist. Use the static export above instead, or ask if you want help
-  migrating to a real database + object storage to make the full admin
-  version work there too.
-- **GitHub** isn't itself a host — connect your repo to one of the
-  platforms above.
+**Jexpanel / Pterodactyl (Node.js egg):**
+
+1. Point the server's Git repo at this repository, or upload the files.
+2. The egg runs `npm install` and starts `index.js`, which runs `server.js`. The port comes from `SERVER_PORT` automatically.
+3. Put the settings in a `.env` file in the server's root folder, at least `ADMIN_USERNAME` and `ADMIN_PASSWORD`.
+4. Proxy your domain to the server's allocation with nginx, and get a certificate with `certbot --nginx -d your.domain`.
+
+**Docker:**
+
+```bash
+docker build -t portfolio-templates .
+docker run -p 3000:3000 -e ADMIN_USERNAME=you -e ADMIN_PASSWORD='a-long-password' \
+  -v pf-data:/app/data -v pf-uploads:/app/public/uploads portfolio-templates
+```
+
+**Render, Railway, Fly.io:** start command `npm start`, and attach a persistent disk for `data/` and `public/uploads/`.
+Serverless hosts (Netlify, Vercel) can't run the editor, but they can host a static export.
+
+## Upgrading from the single-site version
+
+Keep a copy of `data/content.json` and `public/uploads/` before updating. On
+the first start, the owner account is created from `ADMIN_USERNAME` and
+`ADMIN_PASSWORD`, the old `data/content.json` becomes the owner's site
+(renamed to `content.json.migrated`), and the old uploads move into the
+owner's upload folder. Set `HOME_PAGE=owner` to keep showing your own
+portfolio at `/`.
 
 ## Files
 
 | Path | What it's for |
 |---|---|
-| `server.js` | Backend — routes, auth, file uploads, static export |
-| `data/content.json` | Site content (edit via `/admin`, not by hand) |
-| `public/` | The public-facing site |
-| `admin/` | Admin panel (login + editor) |
-| `.env` | Your credentials (create yourself, never commit) |
-| `Dockerfile` | Container build for VPS/Pterodactyl/Fly.io-style hosts |
-| `scripts/generate-2fa-secret.js` | Run once to set up two-factor login |
+| `server.js` | Routes, sign-in, editor API, uploads, export |
+| `lib/accounts.js` | Accounts, password hashing, site status, storage |
+| `lib/sanitize.js` | Cleans content before it's saved |
+| `lib/resumeParser.js` | CV PDF autofill |
+| `public/` | Public site, home page and fonts |
+| `admin/` | Log-in, sign-up, editor and Accounts pages |
+| `templates/default-content.json` | Starter content for new accounts |
+| `test/smoke.js` | End-to-end test (`npm test`) |
+
+## Contributing
+
+Issues and pull requests are welcome. New themes are a good place to start:
+each one is a `[data-portfolio-theme="name"]` block in `public/style.css`
+plus an option in `admin/panel.html` and `lib/sanitize.js`.
+
+Made by [Jaymar Alebin](https://jaypee.nibela.cc).

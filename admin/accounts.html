@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accounts</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/admin/assets/admin.css">
+<script>
+  document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="admin-topbar">
+  <div class="admin-topbar__title">Accounts</div>
+  <nav class="admin-topbar__actions" aria-label="Admin">
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode">☀</button>
+    <a class="btn btn--ghost" href="/admin">Edit My Site</a>
+  </nav>
+</header>
+
+<main id="main" class="admin-main accounts-main">
+  <section class="panel" aria-labelledby="accounts-h">
+    <div class="panel__head-row">
+      <h1 id="accounts-h" class="panel-h1">Customer accounts</h1>
+      <label class="filter">
+        <span>Show</span>
+        <select id="filter">
+          <option value="all">All accounts</option>
+          <option value="pending">Waiting for approval</option>
+          <option value="unpaid">Approved, not paid</option>
+          <option value="live">Live</option>
+          <option value="suspended">Suspended</option>
+        </select>
+      </label>
+    </div>
+    <p class="hint">A site is public when the account is <strong>approved</strong> and <strong>paid until</strong> today or later. Set the date when a customer pays, through your shop, Stripe or GCash. The site goes offline by itself after that date.</p>
+    <p id="summary" class="summary" aria-live="polite"></p>
+    <div class="table-wrap">
+      <table class="accounts">
+        <thead><tr><th scope="col">Account</th><th scope="col">Status</th><th scope="col">Paid until</th><th scope="col">Actions</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="4">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <form method="dialog">
+    <h2 id="confirm-title">Delete account?</h2>
+    <p id="confirm-text"></p>
+    <div class="dialog-actions">
+      <button class="btn btn--ghost" value="cancel" type="submit" autofocus>Cancel</button>
+      <button class="btn btn--danger" value="ok" type="submit" id="confirm-ok">Delete Account</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="temp-dialog" aria-labelledby="temp-title">
+  <form method="dialog">
+    <h2 id="temp-title">Temporary password</h2>
+    <p>Give this to <strong id="temp-user"></strong> privately. They should change it after logging in. It won't be shown again.</p>
+    <p class="temp-pass"><code id="temp-pass" translate="no"></code></p>
+    <div class="dialog-actions">
+      <button class="btn btn--ghost" type="button" id="temp-copy">Copy Password</button>
+      <button class="btn" value="ok" type="submit">Done</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="/admin/assets/theme.js"></script>
+<script src="/admin/assets/accounts.js"></script>
+</body>
+</html>

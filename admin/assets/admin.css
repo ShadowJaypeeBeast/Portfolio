@@ -551,3 +551,63 @@ body.preview-open .admin-main {
   z-index: 100;
 }
 .toast--error { background: var(--danger); }
+
+/* =========================================================================
+   Accounts: sign-up, status bar, owner's account manager
+========================================================================= */
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: 6px; }
+.skip-link:focus { top: 12px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.login-alt { margin: 16px 0 0; font-size: 0.92rem; color: var(--ink-soft); }
+.login-alt a { color: var(--pine); }
+.btn:disabled { opacity: 0.6; cursor: progress; }
+.btn--danger { background: var(--danger); border-color: var(--danger); color: var(--paper); }
+.btn--danger:hover { filter: brightness(1.1); }
+a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+
+.account-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px clamp(16px, 4vw, 40px); border-bottom: 1px solid var(--rule); background: var(--panel); font-size: 0.92rem; }
+.account-bar a { color: var(--pine); overflow-wrap: anywhere; }
+.account-bar__label { color: var(--ink-soft); }
+.account-bar__note { color: var(--ink-soft); flex: 1 1 280px; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; border: 1px solid currentColor; white-space: nowrap; }
+.badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.badge--ok { color: #4fd07a; }
+.badge--warn { color: var(--ochre); }
+.badge--bad { color: var(--danger); }
+[data-theme="light"] .badge--ok { color: #1d7a3a; }
+[data-theme="light"] .badge--warn { color: #8a5a12; }
+
+.account-form { max-width: 460px; margin-bottom: 28px; }
+.account-form + .account-form { padding-top: 20px; border-top: 1px solid var(--rule); }
+
+.accounts-main { max-width: 1200px; }
+.panel-h1 { font-family: var(--serif); font-size: 1.5rem; margin: 0; }
+.filter { display: flex; align-items: center; gap: 8px; font-size: 0.92rem; }
+.filter select, .paid-row input[type=date] { background: var(--field-bg); color: var(--ink); border: 1px solid var(--rule-strong); border-radius: 6px; min-height: 40px; padding: 6px 10px; font: inherit; }
+.summary { font-weight: 600; margin: 8px 0 16px; }
+.table-wrap { overflow-x: auto; }
+table.accounts { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+table.accounts th { text-align: left; font-weight: 600; color: var(--ink-soft); padding: 10px 12px; border-bottom: 1px solid var(--rule-strong); }
+table.accounts td { padding: 14px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.acct-name { font-weight: 600; font-size: 1rem; }
+.acct-name a { color: var(--ink); }
+.acct-meta { color: var(--ink-soft); font-size: 0.85rem; overflow-wrap: anywhere; }
+.paid-row, .action-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.btn--small { min-height: 36px; }
+dialog { background: var(--panel); color: var(--ink); border: 1px solid var(--rule-strong); border-radius: 12px; padding: 24px; max-width: min(480px, 92vw); overscroll-behavior: contain; }
+dialog::backdrop { background: #000a; }
+dialog h2 { font-family: var(--serif); margin-top: 0; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.temp-pass code { font-size: 1.15rem; padding: 8px 12px; background: var(--field-bg); border-radius: 6px; display: inline-block; user-select: all; }
+@media (max-width: 760px) {
+  table.accounts thead { display: none; }
+  table.accounts tr { display: grid; padding: 8px 0; border-bottom: 1px solid var(--rule-strong); }
+  table.accounts td { border: 0; padding: 6px 4px; }
+  table.accounts td::before { content: attr(data-l); display: block; font-size: 0.78rem; color: var(--ink-soft); margin-bottom: 2px; }
+}
+/* Visible keyboard focus everywhere in the editor */
+a:focus-visible, button:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--ochre); outline-offset: 2px; }
+/* Dropdowns styled like the text fields (were unstyled browser defaults) */
+.field select { width: 100%; max-width: 100%; background: var(--field-bg); color: var(--ink); border: 1px solid var(--rule-strong); border-radius: 4px; padding: 9px 12px; font: inherit; min-height: 42px; }
+.field select:focus { outline: none; border-color: var(--pine); }
+.field select:focus-visible { outline: 3px solid var(--ochre); outline-offset: 2px; }

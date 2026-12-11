@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{SERVICE}}</title>
+<meta name="description" content="Build an online portfolio and CV with a form-based editor and live preview. Free, open-source software with optional hosting.">
+<meta name="theme-color" content="#d5dbe0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16191c" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/fonts/inter-tight-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/landing.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap row">
+    <a class="mark" href="/">{{SERVICE}}</a>
+    <nav aria-label="Account" class="row gap">
+      <a href="/admin/login.html">Log in</a>
+      <a class="btn btn--small" href="/signup">Sign up</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="band hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Your portfolio and CV, online, without writing code</h1>
+        <p class="lede">Fill in a form, watch your site update in a live preview, and pick a theme. When it's ready, it goes live at its own address.</p>
+        <div class="row gap wrap-row">{{SIGNUP}}<a class="btn" href="{{REPO}}">View the Source Code</a></div>
+        {{PRICE}}
+        {{LIVE_COUNT}}
+      </div>
+      <figure class="mock" aria-label="Example: the editor beside a live preview">
+        <div class="mock-editor" aria-hidden="true">
+          <span class="mock-label">Name</span><span class="mock-field">Sam Taylor</span>
+          <span class="mock-label">Role</span><span class="mock-field">IT support technician</span>
+          <span class="mock-label">Theme</span><span class="mock-field mock-field--sel">Control Room</span>
+          <span class="mock-save">Save changes</span>
+        </div>
+        <div class="mock-site" aria-hidden="true">
+          <span class="mock-pill">Open to work</span>
+          <span class="mock-name">Sam Taylor</span>
+          <span class="mock-role">IT support technician</span>
+          <span class="mock-bars"><i></i><i></i><i></i></span>
+        </div>
+        <figcaption>Edit on the left, see your site on the right. Sample content.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band alt" aria-labelledby="how">
+    <div class="wrap">
+      <h2 id="how">How it works</h2>
+      <ol class="steps">
+        <li><h3>Create an account</h3><p>Choose a username. Your site's address will be <span translate="no">/u/your-name/</span>.</p></li>
+        <li><h3>Fill in your details</h3><p>About, skills, projects, work history, education and contact links, with a live preview as you type. Upload a PDF CV to fill in a first draft for you.</p></li>
+        <li><h3>Go live</h3><p>Once your account is approved and your plan is active, your portfolio is public. Edit it any time.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="themes">
+    <div class="wrap">
+      <h2 id="themes">Six dark themes, plus a light mode for every site</h2>
+      <ul class="themes">
+        <li><span class="sw" style="--a:#f6f3ea;--b:#2f5d53"></span>Ledger</li>
+        <li><span class="sw" style="--a:#05060d;--b:#22b8e8"></span>Nova</li>
+        <li><span class="sw" style="--a:#06070c;--b:#7c8cff"></span>Prism</li>
+        <li><span class="sw" style="--a:#0a0a0a;--b:#ffffff"></span>Monochrome</li>
+        <li><span class="sw" style="--a:#0a0612;--b:#ff3131"></span>Ember</li>
+        <li><span class="sw" style="--a:#d5dbe0;--b:#d81f14"></span>Control Room</li>
+      </ul>
+      <p class="muted">Also: top or sidebar navigation, your photo, skill bars, project images and videos, testimonials, a downloadable CV, extra sections, and a one-click static export you can host anywhere.</p>
+    </div>
+  </section>
+
+  <section class="band alt" aria-labelledby="open">
+    <div class="wrap two">
+      <div>
+        <h2 id="open">Free and open source</h2>
+        <p>The software is free under the MIT licence. You can run your own copy on any server with Node.js. Paying for hosting here covers the server, backups and support, not the software.</p>
+      </div>
+      <div class="row gap wrap-row end"><a class="btn" href="{{REPO}}">Get It on GitHub</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap row wrap-row">
+    <span>{{SERVICE}}</span>
+    <span>{{HOSTED_BY}}</span>
+  </div>
+  <div class="wrap">{{CONTACT}}</div>
+</footer>
+</body>
+</html>

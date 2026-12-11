@@ -12,10 +12,11 @@ RUN npm install --omit=dev
 # Now copy the rest of the app
 COPY . .
 RUN mkdir -p public/uploads data
+VOLUME ["/app/data", "/app/public/uploads"]
 
 EXPOSE 3000
 
-# ADMIN_PASSWORD and SESSION_SECRET are required — pass them with
-# `docker run -e` or your platform's environment variable settings.
+# ADMIN_USERNAME and ADMIN_PASSWORD are required on first start (they create
+# the owner account). Pass them with `docker run -e` or your platform settings.
 # See .env.example for what's needed.
 CMD ["node", "server.js"]

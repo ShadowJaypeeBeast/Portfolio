@@ -1,11 +1,11 @@
 {
-  "name": "portfolio-admin",
-  "version": "1.0.0",
-  "private": true,
-  "description": "A personal portfolio site with a password-protected admin panel for editing content.",
+  "name": "jays-free-online-portfolio-templates",
+  "version": "2.0.0",
+  "description": "Jay's Free Online Portfolio Templates: build and host online portfolios and CVs for many people, with a form editor, live preview and themes.",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node test/smoke.js"
   },
   "dependencies": {
     "archiver": "^7.0.1",
@@ -16,5 +16,14 @@
     "otplib": "^12.0.1",
     "pdf-parse": "^1.1.1",
     "qrcode-terminal": "^0.12.0"
+  },
+  "license": "MIT",
+  "author": "Jaymar Alebin (ShadowJaypeeBeast)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ShadowJaypeeBeast/Portfolio.git"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

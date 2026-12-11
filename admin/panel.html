@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Edit portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/admin/assets/admin.css">
 <script>
   document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
@@ -13,10 +13,12 @@
 </head>
 <body>
 
+<a class="skip-link" href="#admin-main">Skip to editor</a>
 <header class="admin-topbar">
   <div class="admin-topbar__title">Edit portfolio</div>
   <div class="admin-topbar__actions">
-    <a class="link" href="/" target="_blank" rel="noopener">View site ↗</a>
+    <a class="link" id="view-site-link" href="/admin/preview" target="_blank" rel="noopener">View site ↗</a>
+    <a class="link" id="accounts-link" href="/admin/accounts" hidden>Accounts</a>
     <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode">☀</button>
     <label class="switch switch--compact preview-switch">
       <input type="checkbox" id="preview-toggle-checkbox">
@@ -29,7 +31,13 @@
   </div>
 </header>
 
-<div id="toast" class="toast" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<div id="account-bar" class="account-bar" hidden>
+  <span><span class="account-bar__label">Your site:</span> <a id="site-link" href="#" translate="no"></a></span>
+  <span id="site-badge" class="badge"></span>
+  <span id="site-note" class="account-bar__note"></span>
+</div>
 
 <div id="preview-panel" class="preview-panel" hidden>
   <div class="preview-panel__head">
@@ -41,7 +49,7 @@
     <button id="preview-close-btn" class="icon-btn" type="button" aria-label="Close preview">✕</button>
   </div>
   <div class="preview-panel__frame-wrap">
-    <iframe id="preview-iframe" class="preview-panel__iframe" src="/" title="Site preview"></iframe>
+    <iframe id="preview-iframe" class="preview-panel__iframe" src="/admin/preview" title="Site preview"></iframe>
   </div>
 </div>
 
@@ -57,6 +65,7 @@
         <option value="prism">Prism — near-black, blue-to-purple gradient name, Inter</option>
         <option value="monochrome">Monochrome — pure grayscale, no color accent</option>
         <option value="ember">Ember — fiery red + cyan glow, Orbitron/Sora</option>
+        <option value="control-room">Control Room — steel grey, black and alarm red, Inter Tight/Inter</option>
       </select>
       <p class="hint" style="margin-top:8px;">Only changes color/fonts in dark mode — light mode always looks the same regardless of theme. Check the live preview to see it.</p>
     </div>
@@ -274,6 +283,24 @@
     <button id="save-btn-bottom" class="btn">Save changes</button>
   </div>
 
+  <section class="panel" id="account-panel" aria-labelledby="account-h">
+    <h2 id="account-h">Your account</h2>
+    <form id="password-form" class="account-form" novalidate>
+      <h3 class="panel__subhead">Change password</h3>
+      <div class="field"><label for="pw-current">Current password</label><input id="pw-current" type="password" autocomplete="current-password" required></div>
+      <div class="field"><label for="pw-next">New password</label><input id="pw-next" type="password" autocomplete="new-password" minlength="10" aria-describedby="pw-next-hint" required><p class="hint" id="pw-next-hint">At least 10 characters.</p></div>
+      <p id="pw-error" class="error" role="alert" hidden></p>
+      <button class="btn" type="submit">Change Password</button>
+    </form>
+    <form id="delete-form" class="account-form" novalidate hidden>
+      <h3 class="panel__subhead">Delete account</h3>
+      <p class="hint">Permanently deletes your account, your portfolio and your uploaded files. Export your site first if you want a copy.</p>
+      <div class="field"><label for="del-password">Type your password to confirm</label><input id="del-password" type="password" autocomplete="current-password" required></div>
+      <p id="del-error" class="error" role="alert" hidden></p>
+      <button class="btn btn--danger" type="submit">Delete My Account</button>
+    </form>
+  </section>
+
 </main>
 
 <template id="skill-bar-row-template">
@@ -286,7 +313,7 @@
       </div>
     </div>
     <div class="repeat-row__actions">
-      <button type="button" class="icon-btn icon-btn--danger" data-action="remove" title="Remove">✕</button>
+      <button type="button" class="icon-btn icon-btn--danger" data-action="remove" title="Remove" aria-label="Remove">✕</button>
     </div>
   </div>
 </template>
@@ -299,9 +326,9 @@
       <div class="field"><label>Role / company</label><input data-field="role" type="text"></div>
     </div>
     <div class="repeat-row__actions">
-      <button type="button" class="icon-btn" data-action="up" title="Move up">↑</button>
-      <button type="button" class="icon-btn" data-action="down" title="Move down">↓</button>
-      <button type="button" class="icon-btn icon-btn--danger" data-action="remove" title="Remove">✕</button>
+      <button type="button" class="icon-btn" data-action="up" title="Move up" aria-label="Move up">↑</button>
+      <button type="button" class="icon-btn" data-action="down" title="Move down" aria-label="Move down">↓</button>
+      <button type="button" class="icon-btn icon-btn--danger" data-action="remove" title="Remove" aria-label="Remove">✕</button>
     </div>
   </div>
 </template>
@@ -327,9 +354,9 @@
       </div>
     </div>
     <div class="repeat-row__actions">
-      <button type="button" class="icon-btn" data-action="up" title="Move up">↑</button>
-      <button type="button" class="icon-btn" data-action="down" title="Move down">↓</button>
-      <button type="button" class="icon-btn icon-btn--danger" data-action="remove" title="Remove">✕</button>
+      <button type="button" class="icon-btn" data-action="up" title="Move up" aria-label="Move up">↑</button>
+      <button type="button" class="icon-btn" data-action="down" title="Move down" aria-label="Move down">↓</button>
+      <button type="button" class="icon-btn icon-btn--danger" data-action="remove" title="Remove" aria-label="Remove">✕</button>
     </div>
   </div>
 </template>
@@ -343,9 +370,9 @@
       <div class="field"><label>Summary</label><textarea data-field="summary" rows="2"></textarea></div>
     </div>
     <div class="repeat-row__actions">
-      <button type="button" class="icon-btn" data-action="up" title="Move up">↑</button>
-      <button type="button" class="icon-btn" data-action="down" title="Move down">↓</button>
-      <button type="button" class="icon-btn icon-btn--danger" data-action="remove" title="Remove">✕</button>
+      <button type="button" class="icon-btn" data-action="up" title="Move up" aria-label="Move up">↑</button>
+      <button type="button" class="icon-btn" data-action="down" title="Move down" aria-label="Move down">↓</button>
+      <button type="button" class="icon-btn icon-btn--danger" data-action="remove" title="Remove" aria-label="Remove">✕</button>
     </div>
   </div>
 </template>
@@ -359,9 +386,9 @@
       <div class="field"><label>Notes (optional)</label><textarea data-field="summary" rows="2"></textarea></div>
     </div>
     <div class="repeat-row__actions">
-      <button type="button" class="icon-btn" data-action="up" title="Move up">↑</button>
-      <button type="button" class="icon-btn" data-action="down" title="Move down">↓</button>
-      <button type="button" class="icon-btn icon-btn--danger" data-action="remove" title="Remove">✕</button>
+      <button type="button" class="icon-btn" data-action="up" title="Move up" aria-label="Move up">↑</button>
+      <button type="button" class="icon-btn" data-action="down" title="Move down" aria-label="Move down">↓</button>
+      <button type="button" class="icon-btn icon-btn--danger" data-action="remove" title="Remove" aria-label="Remove">✕</button>
     </div>
   </div>
 </template>
@@ -386,7 +413,7 @@
       <div class="field"><label>URL</label><input data-field="url" type="text"></div>
     </div>
     <div class="repeat-row__actions">
-      <button type="button" class="icon-btn icon-btn--danger" data-action="remove" title="Remove">✕</button>
+      <button type="button" class="icon-btn icon-btn--danger" data-action="remove" title="Remove" aria-label="Remove">✕</button>
     </div>
   </div>
 </template>
@@ -424,9 +451,9 @@
       </div>
     </div>
     <div class="repeat-row__actions">
-      <button type="button" class="icon-btn" data-action="up" title="Move up">↑</button>
-      <button type="button" class="icon-btn" data-action="down" title="Move down">↓</button>
-      <button type="button" class="icon-btn icon-btn--danger" data-action="remove" title="Remove">✕</button>
+      <button type="button" class="icon-btn" data-action="up" title="Move up" aria-label="Move up">↑</button>
+      <button type="button" class="icon-btn" data-action="down" title="Move down" aria-label="Move down">↓</button>
+      <button type="button" class="icon-btn icon-btn--danger" data-action="remove" title="Remove" aria-label="Remove">✕</button>
     </div>
   </div>
 </template>
@@ -447,9 +474,9 @@
       </div>
     </div>
     <div class="repeat-row__actions">
-      <button type="button" class="icon-btn" data-action="up" title="Move up">↑</button>
-      <button type="button" class="icon-btn" data-action="down" title="Move down">↓</button>
-      <button type="button" class="icon-btn icon-btn--danger" data-action="remove" title="Remove">✕</button>
+      <button type="button" class="icon-btn" data-action="up" title="Move up" aria-label="Move up">↑</button>
+      <button type="button" class="icon-btn" data-action="down" title="Move down" aria-label="Move down">↓</button>
+      <button type="button" class="icon-btn icon-btn--danger" data-action="remove" title="Remove" aria-label="Remove">✕</button>
     </div>
   </div>
 </template>
@@ -461,14 +488,15 @@
       <div class="field"><label>Description (optional)</label><input data-field="description" type="text" placeholder="e.g. Bouldering V3-V5, twice a week"></div>
     </div>
     <div class="repeat-row__actions">
-      <button type="button" class="icon-btn" data-action="up" title="Move up">↑</button>
-      <button type="button" class="icon-btn" data-action="down" title="Move down">↓</button>
-      <button type="button" class="icon-btn icon-btn--danger" data-action="remove" title="Remove">✕</button>
+      <button type="button" class="icon-btn" data-action="up" title="Move up" aria-label="Move up">↑</button>
+      <button type="button" class="icon-btn" data-action="down" title="Move down" aria-label="Move down">↓</button>
+      <button type="button" class="icon-btn icon-btn--danger" data-action="remove" title="Remove" aria-label="Remove">✕</button>
     </div>
   </div>
 </template>
 
 <script src="/admin/assets/theme.js"></script>
 <script src="/admin/assets/admin.js"></script>
+<script src="/admin/assets/account.js"></script>
 </body>
 </html>

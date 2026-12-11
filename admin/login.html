@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin login</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Log in — {{SERVICE}}</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/admin/assets/admin.css">
 <script>
   document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
@@ -14,31 +14,35 @@
 <body class="login-body">
   <button id="theme-toggle" class="theme-toggle login-body__theme-toggle" type="button" aria-label="Switch to light mode">☀</button>
 
-  <form id="login-form" class="login-card">
-    <h1>Admin login</h1>
-    <p class="login-card__hint">Enter the username and password from your <code>.env</code> file.</p>
+  <main>
+  <form id="login-form" class="login-card" novalidate>
+    <h1>Log in</h1>
+    <p class="login-card__hint">Edit your portfolio on {{SERVICE}}.</p>
     <div class="field">
       <label for="username">Username</label>
-      <input id="username" name="username" type="text" autocomplete="username" autofocus required>
+      <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
     </div>
     <div class="field">
       <label for="password">Password</label>
       <input id="password" name="password" type="password" autocomplete="current-password" required>
     </div>
-    <p id="login-error" class="error" hidden>Incorrect username or password.</p>
-    <button class="btn" type="submit">Log in</button>
+    <p id="login-error" class="error" role="alert" hidden></p>
+    <button class="btn" type="submit">Log In</button>
+    {{SIGNUP_LINK}}
+    <p class="login-alt"><a href="/">Back to home</a></p>
   </form>
 
-  <form id="twofa-form" class="login-card" hidden>
+  <form id="twofa-form" class="login-card" hidden novalidate>
     <h1>Verification code</h1>
     <p class="login-card__hint">Enter the 6-digit code from your authenticator app.</p>
     <div class="field">
       <label for="code">Code</label>
-      <input id="code" name="code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" autofocus required>
+      <input id="code" name="code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" required>
     </div>
-    <p id="twofa-error" class="error" hidden>Incorrect or expired code.</p>
+    <p id="twofa-error" class="error" role="alert" hidden></p>
     <button class="btn" type="submit">Verify</button>
   </form>
+  </main>
 
   <script src="/admin/assets/theme.js"></script>
   <script>
@@ -46,45 +50,34 @@
     const loginError = document.getElementById('login-error');
     const twofaForm = document.getElementById('twofa-form');
     const twofaError = document.getElementById('twofa-error');
+    const showError = (node, msg, focusId) => { node.textContent = msg; node.hidden = false; document.getElementById(focusId).focus(); };
 
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       loginError.hidden = true;
-      const username = document.getElementById('username').value;
+      const username = document.getElementById('username').value.trim().toLowerCase();
       const password = document.getElementById('password').value;
-      const res = await fetch('/api/admin/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        loginError.hidden = false;
-        return;
-      }
-      if (data.requires2FA) {
-        loginForm.hidden = true;
-        twofaForm.hidden = false;
-        document.getElementById('code').focus();
-      } else {
-        window.location.href = '/admin';
-      }
+      if (!username || !password) return showError(loginError, 'Enter your username and password.', username ? 'password' : 'username');
+      const btn = loginForm.querySelector('button[type=submit]');
+      btn.disabled = true; btn.textContent = 'Logging in…';
+      try {
+        const res = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, password }) });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) return showError(loginError, data.error || 'Incorrect username or password.', 'password');
+        if (data.requires2FA) { loginForm.hidden = true; twofaForm.hidden = false; document.getElementById('code').focus(); }
+        else window.location.href = '/admin';
+      } catch { showError(loginError, "Couldn't reach the server. Check your connection and try again.", 'username'); }
+      finally { btn.disabled = false; btn.textContent = 'Log In'; }
     });
 
     twofaForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       twofaError.hidden = true;
       const code = document.getElementById('code').value;
-      const res = await fetch('/api/admin/verify-2fa', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code }),
-      });
-      if (res.ok) {
-        window.location.href = '/admin';
-      } else {
-        twofaError.hidden = false;
-      }
+      const res = await fetch('/api/admin/verify-2fa', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) window.location.href = '/admin';
+      else showError(twofaError, data.error || 'Incorrect or expired code.', 'code');
     });
   </script>
 </body>

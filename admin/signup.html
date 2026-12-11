@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create your portfolio — {{SERVICE}}</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/admin/assets/admin.css">
+<script>
+  document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');
+</script>
+</head>
+<body class="login-body" {{CLOSED}}>
+  <button id="theme-toggle" class="theme-toggle login-body__theme-toggle" type="button" aria-label="Switch to light mode">☀</button>
+
+  <main>
+  <form id="signup-form" class="login-card" novalidate>
+    <h1>Create your portfolio</h1>
+    <p class="login-card__hint">Build your site straight away. It goes public once the owner approves your account and your plan is active.</p>
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="30" aria-describedby="username-hint" required>
+      <p class="hint" id="username-hint">Your address will be <span translate="no">/u/<strong id="preview-name">your-name</strong>/</span>. Lowercase letters, numbers and hyphens.</p>
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" spellcheck="false" aria-describedby="email-hint" required>
+      <p class="hint" id="email-hint">Only the owner sees this, to contact you about your plan.</p>
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="new-password" minlength="10" aria-describedby="password-hint" required>
+      <p class="hint" id="password-hint">At least 10 characters.</p>
+    </div>
+    <!-- Bots fill every box; people never see this one. -->
+    <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <p id="signup-error" class="error" role="alert" hidden></p>
+    <button class="btn" type="submit">Create Account</button>
+    <p class="login-alt">Already have an account? <a href="/admin/login.html">Log in</a></p>
+  </form>
+  </main>
+
+  <script src="/admin/assets/theme.js"></script>
+  <script>
+    const form = document.getElementById('signup-form');
+    const err = document.getElementById('signup-error');
+    const nameInput = document.getElementById('username');
+    if (document.body.hasAttribute('data-closed')) {
+      form.querySelectorAll('input,button').forEach((n) => { n.disabled = true; });
+      err.textContent = 'New sign-ups are closed right now.'; err.hidden = false;
+    }
+    nameInput.addEventListener('input', () => {
+      document.getElementById('preview-name').textContent = nameInput.value.trim().toLowerCase() || 'your-name';
+    });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const body = Object.fromEntries(new FormData(form));
+      body.username = body.username.trim().toLowerCase();
+      const missing = ['username', 'email', 'password'].find((k) => !String(body[k] || '').trim());
+      if (missing) { err.textContent = `Enter your ${missing}.`; err.hidden = false; return document.getElementById(missing).focus(); }
+      const btn = form.querySelector('button[type=submit]');
+      btn.disabled = true; btn.textContent = 'Creating account…';
+      try {
+        const res = await fetch('/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) return void (window.location.href = '/admin');
+        err.textContent = data.error || 'Something went wrong. Try again.'; err.hidden = false;
+        document.getElementById(data.field || 'username').focus();
+      } catch {
+        err.textContent = "Couldn't reach the server. Check your connection and try again."; err.hidden = false;
+      } finally { btn.disabled = false; btn.textContent = 'Create Account'; }
+    });
+  </script>
+</body>
+</html>
