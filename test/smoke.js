@@ -28,7 +28,7 @@ const ok = (name) => console.log('  ✓', name);
   const owner = jar(), alice = jar(), anon = jar();
 
   let r = await anon.req('/');
-  assert.equal(r.status, 200); assert.match(await r.text(), /Create your portfolio/); ok('landing page');
+  assert.equal(r.status, 200); assert.match(await r.text(), /Create Your Portfolio/i); ok('landing page');
   assert.match(r.headers.get('content-security-policy'), /script-src 'self' 'nonce-/); ok('CSP with nonce');
 
   r = await alice.post('/api/signup', { username: 'Admin', email: 'a@b.co', password: 'longpassword1' });

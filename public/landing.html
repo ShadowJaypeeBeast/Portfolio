@@ -3,102 +3,206 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{SERVICE}}</title>
-<meta name="description" content="Build an online portfolio and CV with a form-based editor and live preview. Free, open-source software with optional hosting.">
-<meta name="theme-color" content="#d5dbe0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16191c" media="(prefers-color-scheme: dark)">
+<title>{{SERVICE}} — online portfolios and CVs</title>
+<meta name="description" content="Build an online portfolio and CV with a form editor and live preview. Pick a template and go live at your own address. Free, open-source software with optional hosting.">
+<meta property="og:title" content="{{SERVICE}}">
+<meta property="og:description" content="Your portfolio and CV, online, without writing code.">
+<meta property="og:image" content="/templates/thumbs/control-room.webp">
+<meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/fonts/inter-tight-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/landing.css">
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
+
 <header class="top">
-  <div class="wrap row">
-    <a class="mark" href="/">{{SERVICE}}</a>
-    <nav aria-label="Account" class="row gap">
-      <a href="/admin/login.html">Log in</a>
-      <a class="btn btn--small" href="/signup">Sign up</a>
+  <div class="wrap top__row">
+    <a class="mark" href="/"><span class="mark__logo" aria-hidden="true"></span><span>{{SERVICE}}</span></a>
+    <nav class="top__nav" aria-label="Sections">
+      <a href="#templates">Templates</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
     </nav>
+    <div class="top__cta">
+      <a class="link-quiet" href="/admin/login.html">Log in</a>
+      <a class="btn btn--primary btn--sm" href="/signup">Sign up</a>
+    </div>
   </div>
 </header>
 
 <main id="main">
-  <section class="band hero">
-    <div class="wrap hero-grid">
-      <div>
-        <h1>Your portfolio and CV, online, without writing code</h1>
-        <p class="lede">Fill in a form, watch your site update in a live preview, and pick a template. When it's ready, it goes live at its own address.</p>
-        <div class="row gap wrap-row">{{SIGNUP}}<a class="btn" href="{{REPO}}">View the Source Code</a></div>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Free and open source · {{HOSTED_BY}}</p>
+        <h1 id="hero-h">Your portfolio and CV, online <span class="nowrap">in an afternoon</span></h1>
+        <p class="lede">Fill in a form, watch your site update live, and pick a template. When it's ready, it goes live at its own address. No code or design skills needed.</p>
+        <div class="cta-row">{{SIGNUP}}<a class="btn btn--ghost" href="#templates">See the Templates</a></div>
         {{PRICE}}
         {{LIVE_COUNT}}
       </div>
-      <figure class="mock" aria-label="Example: the editor beside a live preview">
-        <div class="mock-editor" aria-hidden="true">
-          <span class="mock-label">Name</span><span class="mock-field">Sam Taylor</span>
-          <span class="mock-label">Role</span><span class="mock-field">IT support technician</span>
-          <span class="mock-label">Theme</span><span class="mock-field mock-field--sel">Control Room</span>
-          <span class="mock-save">Save changes</span>
+
+      <figure class="stage">
+        <div class="browser">
+          <div class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>/u/sam-taylor/</span></div>
+          <img src="/templates/thumbs/control-room.webp" alt="A finished portfolio using the Control Room template, with a network diagram. Sample content." width="640" height="400" fetchpriority="high">
         </div>
-        <div class="mock-site" aria-hidden="true">
-          <span class="mock-pill">Open to work</span>
-          <span class="mock-name">Sam Taylor</span>
-          <span class="mock-role">IT support technician</span>
-          <span class="mock-bars"><i></i><i></i><i></i></span>
+        <div class="float float--editor" aria-hidden="true">
+          <span class="float__title">Edit portfolio</span>
+          <span class="f-label">Name</span><span class="f-field">Sam Taylor</span>
+          <span class="f-label">Template</span>
+          <span class="f-tiles"><span class="f-tile is-on">Control Room</span><span class="f-tile">Classic</span></span>
+          <span class="f-save">Save changes</span>
         </div>
-        <figcaption>Edit on the left, see your site on the right. Sample content.</figcaption>
+        <div class="float float--live" aria-hidden="true"><span class="pulse"></span>Live preview</div>
       </figure>
     </div>
   </section>
 
-  <section class="band alt" aria-labelledby="how">
+  <section class="band" id="templates" aria-labelledby="tpl-h">
     <div class="wrap">
-      <h2 id="how">How it works</h2>
+      <div class="section-head">
+        <h2 id="tpl-h">Pick a template. Switch any time.</h2>
+        <p>Your content stays the same when you switch, so you can try both.</p>
+      </div>
+      <ul class="tpl-grid" role="list">
+        <li class="tpl">
+          <img src="/templates/thumbs/control-room.webp" alt="Control Room template: a status badge, large name and a dark network diagram panel" width="640" height="400" loading="lazy">
+          <div class="tpl__body">
+            <h3>Control Room</h3>
+            <p>A network status board: featured flow diagram, grouped skill strips, project categories and experience grouped by type. Great for IT and tech roles.</p>
+            <ul class="tags" role="list"><li>Light and dark</li><li>Featured diagram</li><li>Skill strips</li></ul>
+          </div>
+        </li>
+        <li class="tpl">
+          <img src="/templates/thumbs/classic.webp" alt="Classic template: a large italic serif name on a black page with an About section" width="640" height="400" loading="lazy">
+          <div class="tpl__body">
+            <h3>Classic</h3>
+            <p>An editorial layout with six colour themes, font choices, top or sidebar navigation and optional background effects.</p>
+            <ul class="swatches" role="list" aria-label="Colour themes">
+              <li><span class="sw" style="--a:#f6f3ea;--b:#2f5d53" aria-hidden="true"></span>Ledger</li>
+              <li><span class="sw" style="--a:#05060d;--b:#22b8e8" aria-hidden="true"></span>Nova</li>
+              <li><span class="sw" style="--a:#06070c;--b:#7c8cff" aria-hidden="true"></span>Prism</li>
+              <li><span class="sw" style="--a:#0a0a0a;--b:#ffffff" aria-hidden="true"></span>Monochrome</li>
+              <li><span class="sw" style="--a:#0a0612;--b:#ff3131" aria-hidden="true"></span>Ember</li>
+              <li><span class="sw" style="--a:#16191c;--b:#ff4a3d" aria-hidden="true"></span>Steel</li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--alt" id="features" aria-labelledby="feat-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="feat-h">Everything a portfolio needs</h2>
+        <p>Built for people who want a professional page without touching code.</p>
+      </div>
+      <ul class="bento" role="list">
+        <li class="cell cell--wide">
+          <div class="art art--preview" aria-hidden="true"><span class="ap-form"><i></i><i></i><i class="short"></i></span><span class="ap-arrow"></span><span class="ap-page"><b></b><i></i><i></i><i class="short"></i></span></div>
+          <h3>Live preview as you type</h3>
+          <p>See every change at desktop and phone sizes before anything goes public. Nothing is live until you save.</p>
+        </li>
+        <li class="cell">
+          <div class="art art--cv" aria-hidden="true"><span class="cv">PDF</span><span class="spark"></span></div>
+          <h3>CV autofill</h3>
+          <p>Upload your PDF CV and your bio, skills and work history are filled in as a first draft.</p>
+        </li>
+        <li class="cell">
+          <div class="art art--sections" aria-hidden="true"><i>About</i><i>Projects</i><i>Experience</i><i>Contact</i></div>
+          <h3>All the sections</h3>
+          <p>Photo, skills, projects with images or video, testimonials, education, a CV download and your own extra sections.</p>
+        </li>
+        <li class="cell">
+          <div class="art art--zip" aria-hidden="true"><span class="zip">.zip</span></div>
+          <h3>Take it anywhere</h3>
+          <p>Download your whole site as a zip that runs on any static host, or straight from your computer.</p>
+        </li>
+        <li class="cell">
+          <div class="art art--shield" aria-hidden="true"><span class="shield"></span></div>
+          <h3>Secure by design</h3>
+          <p>Hashed passwords, a strict Content Security Policy, checked links and uploads, and login rate limits.</p>
+        </li>
+        <li class="cell cell--wide">
+          <div class="art art--a11y" aria-hidden="true"><b>WCAG 2.2 AA</b><b>Keyboard</b><b>Screen readers</b><b>Reduced motion</b></div>
+          <h3>Accessible to everyone</h3>
+          <p>Checked against WCAG 2.2 AA in light and dark mode, with labelled controls and visible focus, so every visitor can read your page.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="how-h">Live in three steps</h2></div>
       <ol class="steps">
-        <li><h3>Create an account</h3><p>Choose a username. Your site's address will be <span translate="no">/u/your-name/</span>.</p></li>
-        <li><h3>Fill in your details</h3><p>About, skills, projects, work history, education and contact links, with a live preview as you type. Upload a PDF CV to fill in a first draft for you.</p></li>
-        <li><h3>Go live</h3><p>Once your account is approved and your plan is active, your portfolio is public. Edit it any time.</p></li>
+        <li><h3>Create an account</h3><p>Choose a username. Your address will be <span translate="no">/u/your-name/</span>.</p></li>
+        <li><h3>Fill in your details</h3><p>Use the form, or upload your CV to start from a draft. Pick a template and preview it.</p></li>
+        <li><h3>Go live</h3><p>Once your account is approved and your plan is active, your page is public. Edit it any time.</p></li>
       </ol>
     </div>
   </section>
 
-  <section class="band" aria-labelledby="themes">
-    <div class="wrap">
-      <h2 id="themes">Two page templates and six colour themes</h2>
-      <ul class="tpls">
-        <li><img src="/templates/thumbs/control-room.webp" alt="Control Room template: a status badge, large name, and a dark network diagram panel" width="640" height="400" loading="lazy"><h3>Control Room</h3><p class="muted">A network status board with a featured diagram, skill strips and experience grouped by category.</p></li>
-        <li><img src="/templates/thumbs/classic.webp" alt="Classic template: a large italic serif name on a black page with an About section" width="640" height="400" loading="lazy"><h3>Classic</h3><p class="muted">An editorial layout with font choices, top or sidebar navigation, and these colour themes:</p></li>
-      </ul>
-      <ul class="themes">
-        <li><span class="sw" style="--a:#f6f3ea;--b:#2f5d53"></span>Ledger</li>
-        <li><span class="sw" style="--a:#05060d;--b:#22b8e8"></span>Nova</li>
-        <li><span class="sw" style="--a:#06070c;--b:#7c8cff"></span>Prism</li>
-        <li><span class="sw" style="--a:#0a0a0a;--b:#ffffff"></span>Monochrome</li>
-        <li><span class="sw" style="--a:#0a0612;--b:#ff3131"></span>Ember</li>
-        <li><span class="sw" style="--a:#d5dbe0;--b:#d81f14"></span>Steel</li>
-      </ul>
-      <p class="muted">Also: top or sidebar navigation, your photo, skill bars, project images and videos, testimonials, a downloadable CV, extra sections, and a one-click static export you can host anywhere.</p>
+  <section class="band band--alt" id="pricing" aria-labelledby="price-h">
+    <div class="wrap price-grid">
+      <div class="price-card">
+        <p class="kicker">Hosted plan</p>
+        <h2 id="price-h">We host it. You just edit.</h2>
+        {{PRICE_CARD}}
+        <ul class="ticks" role="list">
+          <li>Your own page at <span translate="no">/u/your-name/</span></li>
+          <li>Both templates and all six themes</li>
+          <li>Live preview editor and CV autofill</li>
+          <li>Static export whenever you want it</li>
+          <li>Backups and support</li>
+        </ul>
+        <div class="cta-row">{{SIGNUP}}</div>
+      </div>
+      <div class="oss-card">
+        <span class="oss-icon" aria-hidden="true">{ }</span>
+        <h2>Free and open source</h2>
+        <p>The software is free under the MIT licence. Run your own copy on any server with Node.js. A paid plan here covers hosting, backups and support, not the software.</p>
+        <a class="btn btn--ghost" href="{{REPO}}">Get It on GitHub</a>
+      </div>
     </div>
   </section>
 
-  <section class="band alt" aria-labelledby="open">
-    <div class="wrap two">
-      <div>
-        <h2 id="open">Free and open source</h2>
-        <p>The software is free under the MIT licence. You can run your own copy on any server with Node.js. Paying for hosting here covers the server, backups and support, not the software.</p>
+  <section class="band" id="faq" aria-labelledby="faq-h">
+    <div class="wrap faq-wrap">
+      <div class="section-head"><h2 id="faq-h">Questions</h2></div>
+      <div class="faq">
+        <details><summary>Do I need to know how to code?</summary><p>No. Everything is a form. You type, the preview updates, and you click Save.</p></details>
+        <details><summary>When does my page go public?</summary><p>You can build and preview your site straight after signing up. It goes public once the owner approves your account and your plan is active.</p></details>
+        <details><summary>Can I change template later?</summary><p>Yes, any time. Your content stays the same; only the layout changes.</p></details>
+        <details><summary>What happens if my plan ends?</summary><p>Your page goes offline, but your content is kept. Renew and it comes straight back. You can also export your site as a zip at any time.</p></details>
+        <details><summary>Can I host it myself instead?</summary><p>Yes. The software is free and open source. Follow the guide on GitHub to run it on your own server.</p></details>
       </div>
-      <div class="row gap wrap-row end"><a class="btn" href="{{REPO}}">Get It on GitHub</a></div>
+    </div>
+  </section>
+
+  <section class="band final" aria-labelledby="final-h">
+    <div class="glow glow--final" aria-hidden="true"></div>
+    <div class="wrap final__inner">
+      <h2 id="final-h">Ready to put yourself online?</h2>
+      <div class="cta-row">{{SIGNUP}}<a class="btn btn--ghost" href="/admin/login.html">Log In</a></div>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <div class="wrap row wrap-row">
-    <span>{{SERVICE}}</span>
+  <div class="wrap foot__row">
+    <span class="mark mark--small"><span class="mark__logo" aria-hidden="true"></span>{{SERVICE}}</span>
     <span>{{HOSTED_BY}}</span>
+    <a href="{{REPO}}">Source code</a>
   </div>
-  <div class="wrap">{{CONTACT}}</div>
+  <div class="wrap foot__contact">{{CONTACT}}</div>
 </footer>
 </body>
 </html>

@@ -180,9 +180,12 @@ app.get('/', (req, res) => {
   const live = acc.listUsers().filter((u) => u.role !== 'owner' && acc.siteStatus(u).live).length;
   sendPage(res, path.join(__dirname, 'public', 'landing.html'), (h) => h
     .replace(/{{SERVICE}}/g, esc(BRAND.service))
-    .replace('{{HOSTED_BY}}', BRAND.host ? `Hosted by ${BRAND.hostUrl ? `<a href="${esc(BRAND.hostUrl)}">${esc(BRAND.host)}</a>` : esc(BRAND.host)}` : 'Self-hosted')
-    .replace('{{PRICE}}', BRAND.price ? `<p class="price">${esc(BRAND.price)}</p>` : '')
-    .replace('{{SIGNUP}}', SIGNUPS === 'closed' ? '<p class="note">New sign-ups are closed right now.</p>' : '<a class="btn btn--primary" href="/signup">Create your portfolio</a>')
+    .replaceAll('{{HOSTED_BY}}', BRAND.host ? `Hosted by ${BRAND.hostUrl ? `<a href="${esc(BRAND.hostUrl)}">${esc(BRAND.host)}</a>` : esc(BRAND.host)}` : 'Self-hosted')
+    .replaceAll('{{PRICE}}', BRAND.price ? `<p class="price">${esc(BRAND.price)}</p>` : '')
+    .replace('{{PRICE_CARD}}', BRAND.price
+      ? `<p class="price-big">${esc(BRAND.price)}</p>`
+      : `<p class="price-big">Ask for pricing<small>${BRAND.contact ? `Email <a href="mailto:${esc(BRAND.contact)}">${esc(BRAND.contact)}</a> and we'll get back to you.` : 'Sign up and the owner will contact you about plans.'}</small></p>`)
+    .replaceAll('{{SIGNUP}}', SIGNUPS === 'closed' ? '<p class="note">New sign-ups are closed right now.</p>' : '<a class="btn btn--primary" href="/signup">Create Your Portfolio</a>')
     .replace('{{CONTACT}}', BRAND.contact ? `<p>Questions? Email <a href="mailto:${esc(BRAND.contact)}">${esc(BRAND.contact)}</a></p>` : '')
     .replace('{{LIVE_COUNT}}', live ? `<p class="note">${live} portfolio${live === 1 ? '' : 's'} live right now.</p>` : '')
     .replace(/{{REPO}}/g, esc(BRAND.repo)));
