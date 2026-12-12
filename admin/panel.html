@@ -59,22 +59,22 @@
     <h2>Design</h2>
     <div class="field">
       <label>Page template</label>
-      <select id="f-template" aria-describedby="template-hint">
-        <option value="classic">Classic — editorial layout with themes, fonts and background effects</option>
-        <option value="control-room">Control Room — network status board: featured diagram, skill strips, grouped experience</option>
+      <select id="f-template" data-tiles="template" aria-describedby="template-hint">
+        <option value="classic" data-thumb="/templates/thumbs/classic.webp">Classic — Editorial layout with six colour themes, font choices and background effects</option>
+        <option value="control-room" data-thumb="/templates/thumbs/control-room.webp">Control Room — Network status board with a featured diagram, skill strips and grouped experience</option>
       </select>
       <p class="hint" id="template-hint" style="margin-top:8px;">Changes the whole page layout. Your content stays the same, so you can switch back any time.</p>
     </div>
     <p class="hint cr-only" hidden>Control Room has its own look: steel grey, black and alarm red, with automatic light and dark mode. Theme, font, layout and background settings only apply to the Classic template. Fill in the <strong>Featured diagram</strong> section below to show how one of your projects works.</p>
     <div class="field classic-only">
       <label>Theme</label>
-      <select id="f-theme">
-        <option value="ledger">Ledger (default) — warm ivory/pine editorial look</option>
-        <option value="nova">Nova — deep space navy, cyan accent, Inter/JetBrains Mono</option>
-        <option value="prism">Prism — near-black, blue-to-purple gradient name, Inter</option>
-        <option value="monochrome">Monochrome — pure grayscale, no color accent</option>
-        <option value="ember">Ember — fiery red + cyan glow, Orbitron/Sora</option>
-        <option value="control-room">Steel — grey, black and alarm red, Inter Tight/Inter</option>
+      <select id="f-theme" data-tiles="theme">
+        <option value="ledger" data-swatch="#f6f3ea,#2f5d53">Ledger (default) — warm ivory/pine editorial look</option>
+        <option value="nova" data-swatch="#05060d,#22b8e8">Nova — deep space navy, cyan accent, Inter/JetBrains Mono</option>
+        <option value="prism" data-swatch="#06070c,#7c8cff">Prism — near-black, blue-to-purple gradient name, Inter</option>
+        <option value="monochrome" data-swatch="#0a0a0a,#ffffff">Monochrome — pure grayscale, no color accent</option>
+        <option value="ember" data-swatch="#0a0612,#ff3131">Ember — fiery red + cyan glow, Orbitron/Sora</option>
+        <option value="control-room" data-swatch="#16191c,#ff4a3d">Steel — grey, black and alarm red, Inter Tight/Inter</option>
       </select>
       <p class="hint" style="margin-top:8px;">Only changes color/fonts in dark mode — light mode always looks the same regardless of theme. Check the live preview to see it.</p>
     </div>
@@ -364,7 +364,7 @@
   <div class="repeat-row">
     <div class="repeat-row__grid">
       <div class="field"><label>Title</label><input data-field="title" type="text"></div>
-      <div class="field field--narrow"><label>Category</label><input data-field="category" type="text" placeholder="e.g. Self-hosting…"></div>
+      <div class="field field--narrow"><label>Category</label><input data-field="category" type="text" placeholder="e.g. Linux…"></div>
       <div class="field field--narrow"><label>Year</label><input data-field="year" type="text"></div>
       <div class="field"><label>Description</label><textarea data-field="description" rows="2"></textarea></div>
       <div class="field"><label>Tags (comma-separated)</label><input data-field="tags" type="text"></div>
@@ -395,7 +395,7 @@
       <div class="field"><label>Role</label><input data-field="role" type="text"></div>
       <div class="field"><label>Organization</label><input data-field="org" type="text"></div>
       <div class="field field--narrow"><label>Period</label><input data-field="period" type="text"></div>
-      <div class="field field--narrow"><label>Category</label><input data-field="category" type="text" placeholder="e.g. IT &amp; hosting…"></div>
+      <div class="field field--narrow"><label>Category</label><input data-field="category" type="text" placeholder="e.g. IT…"></div>
       <div class="field"><label>Summary</label><textarea data-field="summary" rows="3"></textarea><p class="hint">Control Room groups jobs by category and shows each line of the summary as a bullet point.</p></div>
     </div>
     <div class="repeat-row__actions">
@@ -542,5 +542,6 @@
 <script src="/admin/assets/theme.js"></script>
 <script src="/admin/assets/admin.js"></script>
 <script src="/admin/assets/account.js"></script>
+<script src="/admin/assets/tiles.js"></script>
 </body>
 </html>
