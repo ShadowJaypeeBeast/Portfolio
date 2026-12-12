@@ -15,7 +15,7 @@ use the hosted version from [Beastlys Studios](https://beastlys.net).
 
 - **Accounts for many people.** Public sign-up with owner approval, or sign-ups turned off.
 - **Paid hosting built in.** The owner sets a "paid until" date per account. A site is public only while it's approved and paid up, and goes offline by itself when the date passes. The content is kept.
-- **Form editor with live preview.** Rounded, card-based editor with picture tiles for choosing a template and colour swatch tiles for themes. Desktop and mobile preview. Nothing goes public until you save.
+- **Form editor with live preview.** A modern, card-based editor that matches the home page, with a section menu (side rail on wide screens, chips on phones), picture tiles for choosing a template and colour swatch tiles for themes. Desktop and mobile preview. Nothing goes public until you save.
 - **Two page templates:**
   - **Classic**: an editorial layout with six themes (Ledger, Nova, Prism, Monochrome, Ember, Steel), font choices, top or sidebar navigation and background effects. Visitors can switch between light and dark mode.
   - **Control Room**: a network status board based on [jaypee.nibela.cc](https://jaypee.nibela.cc), with a featured flow diagram, grouped skill strips, project categories and experience grouped by category. Follows the visitor's light or dark setting. See [examples/control-room-jaymar.json](examples/control-room-jaymar.json) for sample content.
