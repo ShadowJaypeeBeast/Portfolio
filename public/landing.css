@@ -154,11 +154,19 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(-
 .faq{display:grid;gap:10px}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:0 22px;transition:border-color .2s}
 .faq details[open]{border-color:var(--line2)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;font:600 17px "Inter Tight",sans-serif}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:60px;font:600 17px "Inter Tight",sans-serif}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-size:22px;font-weight:400;color:var(--mute);transition:transform .2s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{color:var(--mute);padding-bottom:20px}
+/* Marker sits right before the question (modern-web-guidance: accordion); one chevron, rotated for the closed state */
+.faq summary::before{content:"";inline-size:1.1em;block-size:1.1em;flex-shrink:0;background-color:var(--redText);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain;rotate:-90deg}
+.faq summary:dir(rtl)::before{rotate:90deg}
+.faq details[open]>summary::before{rotate:0deg}
+.faq details::details-content{interpolate-size:allow-keywords;overflow:clip;contain:layout}
+.faq details:not([open])::details-content{block-size:0}
+@media (prefers-reduced-motion:no-preference){
+  .faq summary::before{transition:rotate .2s}
+  .faq details::details-content{transition:block-size,content-visibility;transition-duration:.3s;transition-timing-function:ease-in-out;transition-behavior:allow-discrete}
+}
+.faq details p{color:var(--mute);padding:0 0 20px calc(1.1em + 12px)}
 
 /* Final call to action */
 .final{overflow:hidden;text-align:center}

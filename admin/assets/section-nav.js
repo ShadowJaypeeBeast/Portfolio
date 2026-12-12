@@ -35,22 +35,30 @@
   nav.append(list);
   main.before(nav);
 
+  // Built-in scrollspy (scroll-target-group + :target-current) where supported,
+  // IntersectionObserver elsewhere. Either way aria-current mirrors the highlight.
+  const native = CSS.supports('scroll-target-group: auto');
   const mark = (id) => links.forEach((a) => {
     const on = a.hash === `#${id}`;
-    a.classList.toggle('is-current', on);
+    if (!native) a.classList.toggle('is-current', on);
     if (on) {
       a.setAttribute('aria-current', 'true');
       // Keep the current chip visible in the narrow, sideways-scrolling layout.
       if (getComputedStyle(nav).position !== 'fixed') a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     } else a.removeAttribute('aria-current');
   });
-  if ('IntersectionObserver' in window) {
+  if (native) {
+    const sync = () => { const cur = nav.querySelector('a:target-current'); if (cur) mark(cur.hash.slice(1)); };
+    // :target-current settles a frame after scrollend, so read it on the next frames.
+    document.addEventListener('scrollend', () => requestAnimationFrame(() => requestAnimationFrame(sync)));
+    requestAnimationFrame(sync);
+  } else if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => { if (e.isIntersecting) mark(e.target.id); });
     }, { rootMargin: '-30% 0px -60% 0px' });
     panels.forEach((p) => io.observe(p));
   }
-  mark(panels[0].id);
+  if (!native) mark(panels[0].id);
 
   // The chip row sticks just under the top bar, whose height changes when it wraps.
   const bar = document.querySelector('.admin-topbar');

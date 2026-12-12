@@ -57,10 +57,11 @@
     const dlg = document.getElementById('confirm');
     document.getElementById('confirm-text').textContent =
       `This permanently deletes ${username}'s account, portfolio content and uploaded files. It can't be undone.`;
-    dlg.returnValue = '';
     dlg.showModal();
     dlg.addEventListener('close', () => {
-      if (dlg.returnValue === 'ok') act(username, { action: 'delete' }, () => toast(`Deleted ${username}.`));
+      const choice = dlg.returnValue;
+      dlg.returnValue = ''; // Esc sets no value; reset so a stale "ok" can't leak into the next open
+      if (choice === 'ok') act(username, { action: 'delete' }, () => toast(`Deleted ${username}.`));
     }, { once: true });
   }
   function showTemp(username, pass) {

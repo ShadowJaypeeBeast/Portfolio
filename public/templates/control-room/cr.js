@@ -61,7 +61,7 @@
 
     // ---- hero
     const ledes = [c.tagline, ...(c.aboutVisible !== false ? about.paragraphs || [] : [])].filter(Boolean);
-    sections.push(`<section class="band hero" aria-labelledby="h-name"><div class="wrap hgrid">
+    sections.push(`<section class="band hero"><div class="wrap hgrid">
       <div>
         ${c.status ? `<p class="pill"><i aria-hidden="true"></i>${esc(c.status)}</p>` : ''}
         <div class="who">
@@ -84,7 +84,7 @@
     const f = c.featured || {};
     const steps = (f.steps || []).filter((s) => s && (s.name || s.detail)).slice(0, 6);
     if (f.visible && steps.length >= 2) {
-      sections.push(`<section class="band" style="padding-top:0" aria-labelledby="h-topo"><div class="wrap board">
+      sections.push(`<section class="band" style="padding-top:0"><div class="wrap board">
         <div class="bhead">${f.title ? `<h2 id="h-topo">${esc(f.title)}</h2>` : '<h2 id="h-topo" class="sr">How it works</h2>'}${f.text ? `<p>${esc(f.text)}</p>` : ''}</div>
         <ol class="topo" role="list" aria-label="${esc(f.title || 'Steps')}, in order" style="--n:${steps.length}">
           ${steps.map((s, i) => {
@@ -107,7 +107,7 @@
     if (groups.length || bars.length) {
       nav.push(['skills', 'Skills']);
       const hasLearning = (about.skills || []).some((s) => /\((currently\s+)?learning\)$/i.test(String(s).trim()));
-      sections.push(`<section class="band" id="skills" tabindex="-1" aria-labelledby="h-skills"><div class="wrap sk">
+      sections.push(`<section class="band" id="skills" tabindex="-1"><div class="wrap sk">
         <div><h2 id="h-skills">Skills</h2></div>
         <div>
           ${bars.length ? `<div class="bars">${bars.map((b) => { const lv = Math.max(0, Math.min(100, Number(b.level) || 0)); return `<div class="bar"><span>${esc(b.name)}</span><span class="track" role="img" aria-label="${lv} out of 100"><i style="width:${lv}%"></i></span><span class="pct" aria-hidden="true">${lv}%</span></div>`; }).join('')}</div>` : ''}
@@ -121,7 +121,7 @@
     const projects = c.projectsVisible !== false ? (c.projects || []).filter((p) => p.title || p.description) : [];
     if (projects.length) {
       nav.push(['projects', 'Projects']);
-      sections.push(`<section class="band lab" id="projects" tabindex="-1" aria-labelledby="h-lab"><div class="wrap">
+      sections.push(`<section class="band lab" id="projects" tabindex="-1"><div class="wrap">
         <div class="lhead"><h2 id="h-lab">Projects</h2></div>
         <div class="cards">${projects.map((p) => {
           const href = safeHref(p.link);
@@ -148,7 +148,7 @@
         byGroup[g].push(j);
       }
       const single = order.length === 1 && order[0] === 'Experience';
-      sections.push(`<section class="band" id="experience" tabindex="-1" aria-labelledby="h-xp"><div class="wrap xp">
+      sections.push(`<section class="band" id="experience" tabindex="-1"><div class="wrap xp">
         <div class="side"><h2 id="h-xp">Experience</h2>${pdf ? `<a class="btn" href="${esc(pdf)}" download>Download CV <span class="sr">(PDF)</span></a>` : ''}</div>
         <div class="groups">${order.map((g) => `<div class="grp">${single ? '' : `<h3>${esc(g)} <small>${byGroup[g].length} ${byGroup[g].length === 1 ? 'role' : 'roles'}</small></h3>`}
           <div class="tl">${byGroup[g].map((j) => {
@@ -167,7 +167,7 @@
     const quotes = c.testimonialsVisible !== false ? (c.testimonials || []).filter((t) => t.quote) : [];
     if (quotes.length) {
       nav.push(['testimonials', 'Testimonials']);
-      sections.push(`<section class="band lab" id="testimonials" tabindex="-1" aria-labelledby="h-quotes"><div class="wrap">
+      sections.push(`<section class="band lab" id="testimonials" tabindex="-1"><div class="wrap">
         <h2 id="h-quotes">What people say</h2>
         <div class="quotes">${quotes.map((t) => `<figure class="quote"><blockquote>${esc(t.quote)}</blockquote>${t.name || t.role ? `<figcaption>${t.name ? `<b>${esc(t.name)}</b>` : ''}${esc(t.role || '')}</figcaption>` : ''}</figure>`).join('')}</div>
       </div></section>`);
@@ -177,7 +177,7 @@
     const edu = c.educationVisible !== false ? (c.education || []).filter((e) => e.degree || e.school) : [];
     if (edu.length) {
       nav.push(['education', 'Education']);
-      sections.push(`<section class="band ${quotes.length ? '' : 'edu'}" id="education" tabindex="-1" aria-labelledby="h-edu"><div class="wrap">
+      sections.push(`<section class="band ${quotes.length ? '' : 'edu'}" id="education" tabindex="-1"><div class="wrap">
         <h2 id="h-edu">Education</h2>
         <div class="erows edu-only">${edu.map((e) => `<div class="erow"><span><b>${esc(e.degree)}</b>${e.school ? `, ${esc(e.school)}` : ''}${e.summary ? `<small>${esc(e.summary)}</small>` : ''}</span><span>${esc(e.period || '')}</span></div>`).join('')}</div>
       </div></section>`);
@@ -190,7 +190,7 @@
       const paras = String(s.body || '').split(/\n+/).map((x) => x.trim()).filter(Boolean);
       const items = (s.items || []).filter((x) => x.title || x.description);
       const gal = (s.media || []).filter((m) => safeHref(m.mediaUrl));
-      sections.push(`<section class="band custom" id="${esc(id)}" tabindex="-1"${s.title ? ` aria-labelledby="${esc(id)}-h"` : ''}><div class="wrap">
+      sections.push(`<section class="band custom" id="${esc(id)}" tabindex="-1"><div class="wrap">
         ${s.title ? `<h2 id="${esc(id)}-h">${esc(s.title)}</h2>` : ''}
         ${paras.length ? `<div class="body">${paras.map((p) => `<p>${esc(p)}</p>`).join('')}</div>` : ''}
         ${items.length ? `<div class="items">${items.map((x) => `<div>${x.title ? `<b>${esc(x.title)}</b>` : ''}${x.description ? `<span>${esc(x.description)}</span>` : ''}</div>`).join('')}</div>` : ''}
@@ -201,7 +201,7 @@
     // ---- contact
     nav.push(['contact', 'Contact']);
     const email = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(contact.email || '') ? contact.email : '';
-    sections.push(`<section class="band contact" id="contact" tabindex="-1" aria-labelledby="h-contact"><div class="wrap cg">
+    sections.push(`<section class="band contact" id="contact" tabindex="-1"><div class="wrap cg">
       <div><h2 id="h-contact">Let's talk</h2></div>
       <div class="cbox">
         ${email ? `<div class="crow"><span class="lb">Email</span><span class="val" id="em" translate="no">${esc(email)}</span><button class="btn p" type="button" id="copy">Copy Email</button></div>` : ''}
@@ -233,18 +233,28 @@
       const p = board.classList.toggle('paused');
       pb.textContent = p ? 'Play Animation' : 'Pause Animation';
     });
-    // Highlight the menu link for the section being read.
+    // Highlight the menu link for the section being read: built-in scrollspy
+    // (scroll-target-group, styled with :target-current in cr.css) where
+    // supported, IntersectionObserver elsewhere. aria-current mirrors it.
     const links = [...document.querySelectorAll('#nav a')];
-    if ('IntersectionObserver' in window && links.length) {
+    const setCurrent = (id) => links.forEach((l) => {
+      const on = l.getAttribute('href') === `#${id}`;
+      if (!native) l.classList.toggle('target-current', on);
+      if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+    });
+    const native = CSS.supports('scroll-target-group: auto');
+    if (native) {
+      if (!bind.synced) {
+        bind.synced = true;
+        // :target-current settles a frame after scrollend, so read it on the next frames.
+        document.addEventListener('scrollend', () => requestAnimationFrame(() => requestAnimationFrame(() => {
+          const cur = document.querySelector('#nav a:target-current');
+          if (cur) setCurrent(cur.getAttribute('href').slice(1));
+        })));
+      }
+    } else if ('IntersectionObserver' in window && links.length) {
       if (bind.io) bind.io.disconnect();
-      bind.io = new IntersectionObserver((es) => es.forEach((e) => {
-        if (!e.isIntersecting) return;
-        links.forEach((l) => {
-          const on = l.getAttribute('href') === `#${e.target.id}`;
-          l.classList.toggle('target-current', on);
-          if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
-        });
-      }), { rootMargin: '-45% 0px -50% 0px' });
+      bind.io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setCurrent(e.target.id); }), { rootMargin: '-45% 0px -50% 0px' });
       links.forEach((l) => { const t = document.getElementById(l.getAttribute('href').slice(1)); if (t) bind.io.observe(t); });
     }
   }

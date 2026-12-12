@@ -22,7 +22,7 @@
 </header>
 
 <main id="main" class="admin-main accounts-main">
-  <section class="panel" aria-labelledby="accounts-h">
+  <section class="panel">
     <div class="panel__head-row">
       <h1 id="accounts-h" class="panel-h1">Customer accounts</h1>
       <label class="filter">
@@ -47,9 +47,9 @@
   </section>
 </main>
 
-<dialog id="confirm" aria-labelledby="confirm-title">
+<dialog id="confirm" aria-labelledby="confirm-title" closedby="closerequest">
   <form method="dialog">
-    <h2 id="confirm-title">Delete account?</h2>
+    <h1 id="confirm-title">Delete account?</h1>
     <p id="confirm-text"></p>
     <div class="dialog-actions">
       <button class="btn btn--ghost" value="cancel" type="submit" autofocus>Cancel</button>
@@ -58,9 +58,9 @@
   </form>
 </dialog>
 
-<dialog id="temp-dialog" aria-labelledby="temp-title">
+<dialog id="temp-dialog" aria-labelledby="temp-title" closedby="closerequest">
   <form method="dialog">
-    <h2 id="temp-title">Temporary password</h2>
+    <h1 id="temp-title">Temporary password</h1>
     <p>Give this to <strong id="temp-user"></strong> privately. They should change it after logging in. It won't be shown again.</p>
     <p class="temp-pass"><code id="temp-pass" translate="no"></code></p>
     <div class="dialog-actions">

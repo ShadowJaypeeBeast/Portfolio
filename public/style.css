@@ -227,7 +227,7 @@
 
 /* Keep real content above the decorative background layers and the
    sidebar-nav (all of which manage their own position/z-index). */
-body > *:not(.starfield):not(.bg-canvas):not(.sidebar-nav):not(.sidebar-toggle-btn):not(.sidebar-backdrop) {
+body > *:not(.starfield):not(.bg-canvas):not(.sidebar-nav):not(.sidebar-toggle-btn):not(.sidebar-backdrop):not(.bg-pause) {
   position: relative;
   z-index: 1;
 }
@@ -240,6 +240,7 @@ html { scroll-behavior: smooth; }
 }
 
 body {
+  font-size-adjust: from-font;
   margin: 0;
   background: var(--paper);
   color: var(--ink);
@@ -1015,3 +1016,15 @@ footer {
   gap: 16px;
   flex-wrap: wrap;
 }
+
+/* Pause control for the moving background (WCAG 2.2.2; modern-web-guidance: motion).
+   Only shown in dark mode while a background effect is on and motion is allowed. */
+.bg-pause { display: none; position: fixed; left: 16px; bottom: 16px; z-index: 30; min-height: 40px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--rule-strong, #38372f); background: color-mix(in srgb, var(--paper, #000) 80%, transparent); color: var(--ink, #f2efe6);
+  font: 500 0.85rem var(--sans, sans-serif); cursor: pointer; backdrop-filter: blur(8px); }
+.bg-pause:hover { border-color: var(--ink, #f2efe6); }
+.bg-pause:focus-visible { outline: 3px solid var(--pine, #7dc9b3); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme="dark"]:not([data-bg-effect="none"]) .bg-pause { display: inline-flex; align-items: center; }
+}
+.bg-paused .star { animation-play-state: paused !important; }

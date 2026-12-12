@@ -1,6 +1,6 @@
 {
   "name": "jays-free-online-portfolio-templates",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "description": "Jay's Free Online Portfolio Templates: build and host online portfolios and CVs for many people, with a form editor, live preview and themes.",
   "main": "server.js",
   "scripts": {

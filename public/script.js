@@ -156,6 +156,24 @@ document.getElementById('sidebar-nav')?.addEventListener('click', (e) => {
 
 initTheme();
 
+// Pause/play for the moving background (starfield or particles). The choice is
+// remembered in this browser; reduced-motion users never see the motion anyway.
+let bgPaused = false;
+try { bgPaused = localStorage.getItem('bgPaused') === '1'; } catch {}
+function applyBgPause() {
+  document.documentElement.classList.toggle('bg-paused', bgPaused);
+  const btn = document.getElementById('bg-pause');
+  if (btn) { btn.setAttribute('aria-pressed', String(bgPaused)); btn.textContent = bgPaused ? 'Play background' : 'Pause background'; }
+  const effect = document.documentElement.getAttribute('data-bg-effect');
+  if (effect) setParticlesActive(effect === 'particles' && !bgPaused);
+}
+document.getElementById('bg-pause')?.addEventListener('click', () => {
+  bgPaused = !bgPaused;
+  try { localStorage.setItem('bgPaused', bgPaused ? '1' : '0'); } catch {}
+  applyBgPause();
+});
+applyBgPause();
+
 function el(tag, opts = {}, children = []) {
   const node = document.createElement(tag);
   if (opts.class) node.className = opts.class;
@@ -554,7 +572,7 @@ function renderAll(content) {
   document.documentElement.setAttribute('data-font', content.font || 'theme');
   document.documentElement.setAttribute('data-layout', content.layout || 'topnav');
   document.documentElement.setAttribute('data-bg-effect', content.backgroundEffect || 'starfield');
-  setParticlesActive((content.backgroundEffect || 'starfield') === 'particles');
+  setParticlesActive((content.backgroundEffect || 'starfield') === 'particles' && !bgPaused);
   renderHero(content);
   renderAbout(content);
   renderProjects(content);
