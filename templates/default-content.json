@@ -1,4 +1,5 @@
 {
+  "template": "classic",
   "theme": "ledger",
   "font": "theme",
   "layout": "topnav",
@@ -22,8 +23,16 @@
       "SKILL FOUR"
     ],
     "skillBars": [
-      { "id": "sb1", "name": "SKILL NAME", "level": 80 },
-      { "id": "sb2", "name": "SKILL NAME", "level": 60 }
+      {
+        "id": "sb1",
+        "name": "SKILL NAME",
+        "level": 80
+      },
+      {
+        "id": "sb2",
+        "name": "SKILL NAME",
+        "level": 60
+      }
     ],
     "photoLabel": "YN",
     "photoUrl": "",
@@ -44,7 +53,8 @@
       ],
       "link": "https://github.com/YOURNAME/project-sample",
       "mediaUrl": "",
-      "mediaType": ""
+      "mediaType": "",
+      "category": ""
     },
     {
       "id": "p2",
@@ -57,7 +67,8 @@
       ],
       "link": "https://github.com/YOURNAME/project-sample-2",
       "mediaUrl": "",
-      "mediaType": ""
+      "mediaType": "",
+      "category": ""
     },
     {
       "id": "p3",
@@ -70,7 +81,8 @@
       ],
       "link": "https://github.com/YOURNAME/project-sample-3",
       "mediaUrl": "",
-      "mediaType": ""
+      "mediaType": "",
+      "category": ""
     }
   ],
   "testimonialsVisible": true,
@@ -98,14 +110,16 @@
         "role": "JOB TITLE",
         "org": "COMPANY NAME",
         "period": "20XX — Present",
-        "summary": "Describe your role, responsibilities, and a notable result or impact."
+        "summary": "Describe your role, responsibilities, and a notable result or impact.",
+        "category": ""
       },
       {
         "id": "e2",
         "role": "JOB TITLE",
         "org": "COMPANY NAME",
         "period": "20XX — 20XX",
-        "summary": "Describe your role, responsibilities, and a notable result or impact."
+        "summary": "Describe your role, responsibilities, and a notable result or impact.",
+        "category": ""
       }
     ]
   },
@@ -145,5 +159,12 @@
   "footerNote": "Add a short footer note here — optional.",
   "copyrightYear": "2026",
   "copyrightHolder": "YOUR NAME",
-  "customSections": []
+  "customSections": [],
+  "featured": {
+    "visible": false,
+    "title": "",
+    "text": "",
+    "steps": [],
+    "notes": []
+  }
 }

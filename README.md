@@ -9,12 +9,16 @@ use the hosted version from [Beastlys Studios](https://beastlys.net).
 
 ![The editor with live preview](docs/editor.png)
 
+![The Control Room template](docs/control-room.png)
+
 ## Features
 
 - **Accounts for many people.** Public sign-up with owner approval, or sign-ups turned off.
 - **Paid hosting built in.** The owner sets a "paid until" date per account. A site is public only while it's approved and paid up, and goes offline by itself when the date passes. The content is kept.
 - **Form editor with live preview.** Desktop and mobile preview. Nothing goes public until you save.
-- **Six themes:** Ledger, Nova, Prism, Monochrome, Ember and Control Room. Visitors can switch between light and dark mode.
+- **Two page templates:**
+  - **Classic**: an editorial layout with six themes (Ledger, Nova, Prism, Monochrome, Ember, Steel), font choices, top or sidebar navigation and background effects. Visitors can switch between light and dark mode.
+  - **Control Room**: a network status board based on [jaypee.nibela.cc](https://jaypee.nibela.cc), with a featured flow diagram, grouped skill strips, project categories and experience grouped by category. Follows the visitor's light or dark setting. See [examples/control-room-jaymar.json](examples/control-room-jaymar.json) for sample content.
 - **Sections:** about, photo, skills (text or bars), projects with images or video, testimonials, work history, education, a downloadable CV PDF, custom sections and contact links.
 - **CV autofill.** Upload a PDF CV to fill in a first draft.
 - **Static export.** Download your site as a zip that runs on any static host, or straight from your computer.
@@ -112,15 +116,17 @@ portfolio at `/`.
 | `lib/accounts.js` | Accounts, password hashing, site status, storage |
 | `lib/sanitize.js` | Cleans content before it's saved |
 | `lib/resumeParser.js` | CV PDF autofill |
-| `public/` | Public site, home page and fonts |
+| `public/` | Classic template, home page and fonts |
+| `public/templates/control-room/` | Control Room template |
 | `admin/` | Log-in, sign-up, editor and Accounts pages |
 | `templates/default-content.json` | Starter content for new accounts |
 | `test/smoke.js` | End-to-end test (`npm test`) |
 
 ## Contributing
 
-Issues and pull requests are welcome. New themes are a good place to start:
-each one is a `[data-portfolio-theme="name"]` block in `public/style.css`
-plus an option in `admin/panel.html` and `lib/sanitize.js`.
+Issues and pull requests are welcome.
+
+- **New theme for Classic:** a `[data-portfolio-theme="name"]` block in `public/style.css`, plus an option in `admin/panel.html` and the `theme` list in `lib/sanitize.js`.
+- **New page template:** a folder in `public/templates/<name>/` with a `page.html` that loads a script rendering `window.__PORTFOLIO_CONTENT__` (and listening for `portfolio-preview` messages for the live preview). Then add it to `TEMPLATES` in `server.js`, the `template` list in `lib/sanitize.js` and the Page template option in `admin/panel.html`. Escape every value from the content, as `public/templates/control-room/cr.js` does.
 
 Made by [Jaymar Alebin](https://jaypee.nibela.cc).

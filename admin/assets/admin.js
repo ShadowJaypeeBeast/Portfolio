@@ -23,7 +23,25 @@ async function loadContent() {
   populateForm();
 }
 
+const DEFAULT_FEATURED = () => ({ visible: false, title: '', text: '', steps: [], notes: [] });
+
+// Shows only the Design settings that apply to the chosen page template.
+function applyTemplateFields() {
+  const cr = document.getElementById('f-template').value === 'control-room';
+  document.querySelectorAll('.classic-only').forEach((n) => { n.hidden = cr; });
+  document.querySelectorAll('.cr-only').forEach((n) => { n.hidden = !cr; });
+}
+
 function populateForm() {
+  document.getElementById('f-template').value = state.template || 'classic';
+  applyTemplateFields();
+  if (!state.featured) state.featured = DEFAULT_FEATURED();
+  if (!state.featured.steps) state.featured.steps = [];
+  document.getElementById('f-featured-visible').checked = state.featured.visible === true;
+  document.getElementById('f-featured-title').value = state.featured.title || '';
+  document.getElementById('f-featured-text').value = state.featured.text || '';
+  document.getElementById('f-featured-notes').value = (state.featured.notes || []).join(', ');
+  renderRepeatingList('featured-steps-editor', 'featured-step-row-template', state.featured.steps, fillFeaturedStepRow);
   document.getElementById('f-theme').value = state.theme || 'ledger';
   document.getElementById('f-font').value = state.font || 'theme';
   document.getElementById('f-layout').value = state.layout || 'topnav';
@@ -158,7 +176,15 @@ function renderProjectMediaPreview(node, item) {
   }
 }
 
+function fillFeaturedStepRow(node, item) {
+  ['name', 'detail', 'via'].forEach((k) => { node.querySelector(`[data-field="${k}"]`).value = item[k] || ''; });
+  node.addEventListener('input', () => {
+    ['name', 'detail', 'via'].forEach((k) => { item[k] = node.querySelector(`[data-field="${k}"]`).value; });
+  });
+}
+
 function fillProjectRow(node, item) {
+  node.querySelector('[data-field="category"]').value = item.category || '';
   node.querySelector('[data-field="title"]').value = item.title || '';
   node.querySelector('[data-field="year"]').value = item.year || '';
   node.querySelector('[data-field="description"]').value = item.description || '';
@@ -167,6 +193,7 @@ function fillProjectRow(node, item) {
 
   node.addEventListener('input', () => {
     item.title = node.querySelector('[data-field="title"]').value;
+    item.category = node.querySelector('[data-field="category"]').value;
     item.year = node.querySelector('[data-field="year"]').value;
     item.description = node.querySelector('[data-field="description"]').value;
     item.tags = node.querySelector('[data-field="tags"]').value.split(',').map((s) => s.trim()).filter(Boolean);
@@ -203,9 +230,11 @@ function fillExperienceRow(node, item) {
   node.querySelector('[data-field="role"]').value = item.role || '';
   node.querySelector('[data-field="org"]').value = item.org || '';
   node.querySelector('[data-field="period"]').value = item.period || '';
+  node.querySelector('[data-field="category"]').value = item.category || '';
   node.querySelector('[data-field="summary"]').value = item.summary || '';
 
   node.addEventListener('input', () => {
+    item.category = node.querySelector('[data-field="category"]').value;
     item.role = node.querySelector('[data-field="role"]').value;
     item.org = node.querySelector('[data-field="org"]').value;
     item.period = node.querySelector('[data-field="period"]').value;
@@ -338,7 +367,7 @@ function fillCustomSectionRow(node, item) {
 }
 
 document.getElementById('add-project-btn').addEventListener('click', () => {
-  const item = { id: uid('p'), title: '', year: '', description: '', tags: [], link: '', mediaUrl: '', mediaType: '' };
+  const item = { id: uid('p'), title: '', category: '', year: '', description: '', tags: [], link: '', mediaUrl: '', mediaType: '' };
   state.projects.push(item);
   document.getElementById('projects-editor').appendChild(buildRow('project-row-template', item, fillProjectRow, state.projects));
   schedulePreviewUpdate();
@@ -359,10 +388,25 @@ document.getElementById('add-testimonial-btn').addEventListener('click', () => {
 });
 
 document.getElementById('add-experience-btn').addEventListener('click', () => {
-  const item = { id: uid('e'), role: '', org: '', period: '', summary: '' };
+  const item = { id: uid('e'), role: '', org: '', period: '', category: '', summary: '' };
   state.resume.experience.push(item);
   document.getElementById('experience-editor').appendChild(buildRow('experience-row-template', item, fillExperienceRow, state.resume.experience));
   schedulePreviewUpdate();
+});
+
+document.getElementById('add-featured-step-btn').addEventListener('click', () => {
+  if (state.featured.steps.length >= 6) return showToast('The diagram can have up to 6 steps.', true);
+  const item = { id: uid('fs'), name: '', detail: '', via: '' };
+  state.featured.steps.push(item);
+  document.getElementById('featured-steps-editor').appendChild(buildRow('featured-step-row-template', item, fillFeaturedStepRow, state.featured.steps));
+  schedulePreviewUpdate();
+});
+
+// Switching template reloads the preview with the other page design; the
+// unsaved content is sent to it again once it has loaded.
+document.getElementById('f-template').addEventListener('change', (e) => {
+  applyTemplateFields();
+  document.getElementById('preview-iframe').src = `/admin/preview?template=${encodeURIComponent(e.target.value)}`;
 });
 
 document.getElementById('add-education-btn').addEventListener('click', () => {
@@ -501,6 +545,11 @@ document.getElementById('parse-resume-btn').addEventListener('click', async () =
 // Save
 // ---------------------------------------------------------------------------
 function collectFormIntoState() {
+  state.template = document.getElementById('f-template').value;
+  state.featured.visible = document.getElementById('f-featured-visible').checked;
+  state.featured.title = document.getElementById('f-featured-title').value.trim();
+  state.featured.text = document.getElementById('f-featured-text').value.trim();
+  state.featured.notes = document.getElementById('f-featured-notes').value.split(',').map((s) => s.trim()).filter(Boolean);
   state.theme = document.getElementById('f-theme').value;
   state.font = document.getElementById('f-font').value;
   state.layout = document.getElementById('f-layout').value;

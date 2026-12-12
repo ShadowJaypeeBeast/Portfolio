@@ -145,13 +145,23 @@ function requireOwner(req, res, next) {
 }
 const siteUrl = (username) => `/u/${username}/`;
 
-// The public site template with one person's content baked in.
+// Page templates. Each is one HTML file that renders window.__PORTFOLIO_CONTENT__.
 const INDEX = path.join(__dirname, 'public', 'index.html');
-function renderSite(res, content, { preview = false } = {}) {
-  sendPage(res, INDEX, (html) => html
+const TEMPLATES = {
+  classic: INDEX,
+  'control-room': path.join(__dirname, 'public', 'templates', 'control-room', 'page.html')
+};
+const templateFile = (name) => (Object.hasOwn(TEMPLATES, name) ? TEMPLATES[name] : INDEX);
+
+// Fills a template's <title> and description and bakes the content in.
+function fillTemplate(html, content, { preview = false } = {}) {
+  return html
     .replace('<title>Portfolio</title>', `<title>${esc(content.name || 'Portfolio')}${content.role ? ' — ' + esc(content.role) : ''}</title>`)
     .replace('<meta name="description" content="Portfolio and resume.">', `<meta name="description" content="${esc(String(content.tagline || '').slice(0, 160))}">${preview ? '<meta name="robots" content="noindex">' : ''}`)
-    .replace('<script src="/script.js"></script>', `<script>window.__PORTFOLIO_CONTENT__ = ${jsonForScript(content)};</script>\n<script src="/script.js"></script>`));
+    .replace('</head>', `<script>window.__PORTFOLIO_CONTENT__ = ${jsonForScript(content)};</script>\n</head>`);
+}
+function renderSite(res, content, opts = {}) {
+  sendPage(res, templateFile(opts.template || content.template), (html) => fillTemplate(html, content, opts));
 }
 function notFound(res, message = "This portfolio isn't available.") {
   sendPage(res, path.join(__dirname, 'public', 'unavailable.html'), (h) => h.replace('{{MESSAGE}}', esc(message)).replace(/{{SERVICE}}/g, esc(BRAND.service)), 404);
@@ -299,7 +309,11 @@ app.post('/api/admin/delete-account', requireAuth, (req, res) => {
 // ---------------------------------------------------------------------------
 app.use('/admin/assets', express.static(path.join(__dirname, 'admin', 'assets'), { setHeaders: (res) => res.set('Cache-Control', 'no-store') }));
 app.get('/admin', requireAuth, (req, res) => sendPage(res, path.join(__dirname, 'admin', 'panel.html')));
-app.get('/admin/preview', requireAuth, (req, res) => renderSite(res, acc.readSite(req.user.username) || acc.starterContent(req.user.username), { preview: true }));
+// ?template= lets the editor preview a template before it's saved.
+app.get('/admin/preview', requireAuth, (req, res) => {
+  const t = Object.hasOwn(TEMPLATES, req.query.template) ? req.query.template : undefined;
+  renderSite(res, acc.readSite(req.user.username) || acc.starterContent(req.user.username), { preview: true, template: t });
+});
 
 app.get('/api/admin/content', requireAuth, (req, res) => {
   res.set('Cache-Control', 'no-store').json(acc.readSite(req.user.username) || acc.starterContent(req.user.username));
@@ -372,10 +386,9 @@ app.get('/api/admin/export', requireAuth, (req, res) => {
     const name = req.user.username;
     // Inside the zip everything is relative, so it also works from a sub-folder or straight off disk.
     const content = JSON.parse(JSON.stringify(acc.readSite(name) || {}).replaceAll(`"/uploads/${name}/`, `"uploads/${name}/`));
-    const indexHtml = fs.readFileSync(INDEX, 'utf8')
-      .replace('href="/fonts/fonts.css"', 'href="fonts/fonts.css"').replace('href="/style.css"', 'href="style.css"')
-      .replace('<title>Portfolio</title>', `<title>${esc(content.name || 'Portfolio')}</title>`)
-      .replace('<script src="/script.js"></script>', `<script>window.__PORTFOLIO_CONTENT__ = ${jsonForScript(content)};</script>\n<script src="script.js"></script>`);
+    const indexHtml = fillTemplate(fs.readFileSync(templateFile(content.template), 'utf8'), content)
+      .replaceAll('"/fonts/', '"fonts/').replace('href="/style.css"', 'href="style.css"').replace('src="/script.js"', 'src="script.js"')
+      .replaceAll('"/templates/', '"templates/');
     const fontsCss = fs.readFileSync(path.join(__dirname, 'public', 'fonts', 'fonts.css'), 'utf8').replaceAll('url(/fonts/', 'url(');
 
     res.set('Content-Type', 'application/zip');
@@ -386,6 +399,7 @@ app.get('/api/admin/export', requireAuth, (req, res) => {
     archive.append(indexHtml, { name: 'index.html' });
     archive.file(path.join(__dirname, 'public', 'style.css'), { name: 'style.css' });
     archive.file(path.join(__dirname, 'public', 'script.js'), { name: 'script.js' });
+    archive.directory(path.join(__dirname, 'public', 'templates'), 'templates');
     archive.append(fontsCss, { name: 'fonts/fonts.css' });
     archive.glob('*.woff2', { cwd: path.join(__dirname, 'public', 'fonts') }, { prefix: 'fonts' });
     archive.append(EXPORT_README, { name: 'README.md' });

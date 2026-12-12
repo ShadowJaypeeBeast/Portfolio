@@ -58,6 +58,15 @@
   <section class="panel">
     <h2>Design</h2>
     <div class="field">
+      <label>Page template</label>
+      <select id="f-template" aria-describedby="template-hint">
+        <option value="classic">Classic — editorial layout with themes, fonts and background effects</option>
+        <option value="control-room">Control Room — network status board: featured diagram, skill strips, grouped experience</option>
+      </select>
+      <p class="hint" id="template-hint" style="margin-top:8px;">Changes the whole page layout. Your content stays the same, so you can switch back any time.</p>
+    </div>
+    <p class="hint cr-only" hidden>Control Room has its own look: steel grey, black and alarm red, with automatic light and dark mode. Theme, font, layout and background settings only apply to the Classic template. Fill in the <strong>Featured diagram</strong> section below to show how one of your projects works.</p>
+    <div class="field classic-only">
       <label>Theme</label>
       <select id="f-theme">
         <option value="ledger">Ledger (default) — warm ivory/pine editorial look</option>
@@ -65,11 +74,11 @@
         <option value="prism">Prism — near-black, blue-to-purple gradient name, Inter</option>
         <option value="monochrome">Monochrome — pure grayscale, no color accent</option>
         <option value="ember">Ember — fiery red + cyan glow, Orbitron/Sora</option>
-        <option value="control-room">Control Room — steel grey, black and alarm red, Inter Tight/Inter</option>
+        <option value="control-room">Steel — grey, black and alarm red, Inter Tight/Inter</option>
       </select>
       <p class="hint" style="margin-top:8px;">Only changes color/fonts in dark mode — light mode always looks the same regardless of theme. Check the live preview to see it.</p>
     </div>
-    <div class="field">
+    <div class="field classic-only">
       <label>Font</label>
       <select id="f-font">
         <option value="theme">Match theme (default)</option>
@@ -80,14 +89,14 @@
       </select>
       <p class="hint" style="margin-top:8px;">Overrides the theme's own font pairing — pick this if you want to mix, say, the Nova color palette with the original serif headline font.</p>
     </div>
-    <div class="field">
+    <div class="field classic-only">
       <label>Layout</label>
       <select id="f-layout">
         <option value="topnav">Top nav (default)</option>
         <option value="sidebar">Sidebar nav — fixed left sidebar with your photo, collapses to a menu on mobile</option>
       </select>
     </div>
-    <div class="field">
+    <div class="field classic-only">
       <label>Background effect (dark mode only)</label>
       <select id="f-bg-effect">
         <option value="starfield">Starfield (default) — twinkling stars</option>
@@ -102,7 +111,24 @@
     <div class="field"><label>Name</label><input id="f-name" type="text"></div>
     <div class="field"><label>Role</label><input id="f-role" type="text"></div>
     <div class="field"><label>Tagline</label><textarea id="f-tagline" rows="2"></textarea></div>
-    <div class="field"><label>Status line</label><input id="f-status" type="text"></div>
+    <div class="field"><label>Status line</label><input id="f-status" type="text" aria-describedby="status-hint"><p class="hint" id="status-hint">In Control Room this is the badge above your name, e.g. "Open to work".</p></div>
+  </section>
+
+  <section class="panel" id="featured-panel">
+    <div class="panel__head-row">
+      <h2>Featured diagram</h2>
+      <label class="switch">
+        <input type="checkbox" id="f-featured-visible">
+        <span class="switch__track"><span class="switch__thumb"></span></span>
+        <span class="switch__label">Show on site</span>
+      </label>
+    </div>
+    <p class="hint">Control Room template only. A flow of 2–6 steps that shows how one of your projects works, e.g. Viewer → Cloudflare → VPS → Home PC.</p>
+    <div class="field"><label for="f-featured-title">Title</label><input id="f-featured-title" type="text" maxlength="100"></div>
+    <div class="field"><label for="f-featured-text">Short explanation</label><textarea id="f-featured-text" rows="2" maxlength="300"></textarea></div>
+    <div id="featured-steps-editor"></div>
+    <button type="button" class="btn btn--small" id="add-featured-step-btn">+ Add step</button>
+    <div class="field" style="margin-top:16px;"><label for="f-featured-notes">What it shows (comma-separated)</label><input id="f-featured-notes" type="text" aria-describedby="featured-notes-hint"><p class="hint" id="featured-notes-hint">Shown as a checklist under the diagram, e.g. DNS management, Reverse proxying.</p></div>
   </section>
 
   <section class="panel">
@@ -162,7 +188,8 @@
     </div>
     <div class="field">
       <label>Skills (comma-separated)</label>
-      <input id="f-skills" type="text">
+      <input id="f-skills" type="text" aria-describedby="skills-hint">
+      <p class="hint" id="skills-hint">Control Room groups skills into strips: write the group name with a colon, e.g. <em>Networking: DNS, nginx, Systems: Linux, Windows</em>. Add <em>(learning)</em> after a skill you're still learning.</p>
     </div>
     <div class="field">
       <div class="field-label-row">
@@ -337,6 +364,7 @@
   <div class="repeat-row">
     <div class="repeat-row__grid">
       <div class="field"><label>Title</label><input data-field="title" type="text"></div>
+      <div class="field field--narrow"><label>Category</label><input data-field="category" type="text" placeholder="e.g. Self-hosting…"></div>
       <div class="field field--narrow"><label>Year</label><input data-field="year" type="text"></div>
       <div class="field"><label>Description</label><textarea data-field="description" rows="2"></textarea></div>
       <div class="field"><label>Tags (comma-separated)</label><input data-field="tags" type="text"></div>
@@ -367,7 +395,23 @@
       <div class="field"><label>Role</label><input data-field="role" type="text"></div>
       <div class="field"><label>Organization</label><input data-field="org" type="text"></div>
       <div class="field field--narrow"><label>Period</label><input data-field="period" type="text"></div>
-      <div class="field"><label>Summary</label><textarea data-field="summary" rows="2"></textarea></div>
+      <div class="field field--narrow"><label>Category</label><input data-field="category" type="text" placeholder="e.g. IT &amp; hosting…"></div>
+      <div class="field"><label>Summary</label><textarea data-field="summary" rows="3"></textarea><p class="hint">Control Room groups jobs by category and shows each line of the summary as a bullet point.</p></div>
+    </div>
+    <div class="repeat-row__actions">
+      <button type="button" class="icon-btn" data-action="up" title="Move up" aria-label="Move up">↑</button>
+      <button type="button" class="icon-btn" data-action="down" title="Move down" aria-label="Move down">↓</button>
+      <button type="button" class="icon-btn icon-btn--danger" data-action="remove" title="Remove" aria-label="Remove">✕</button>
+    </div>
+  </div>
+</template>
+
+<template id="featured-step-row-template">
+  <div class="repeat-row">
+    <div class="repeat-row__grid">
+      <div class="field"><label>Step name</label><input data-field="name" type="text" maxlength="40" placeholder="e.g. Ubuntu VPS…"></div>
+      <div class="field"><label>Detail</label><input data-field="detail" type="text" maxlength="80" placeholder="e.g. nginx reverse proxy…"></div>
+      <div class="field field--narrow"><label>Label on the line after it (optional)</label><input data-field="via" type="text" maxlength="24" placeholder="e.g. Tailscale…"></div>
     </div>
     <div class="repeat-row__actions">
       <button type="button" class="icon-btn" data-action="up" title="Move up" aria-label="Move up">↑</button>

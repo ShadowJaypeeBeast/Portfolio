@@ -1,0 +1,235 @@
+{
+  "template": "control-room",
+  "theme": "ledger",
+  "font": "theme",
+  "layout": "topnav",
+  "backgroundEffect": "starfield",
+  "name": "Jaymar Alebin",
+  "role": "Entry-level IT, networking & support",
+  "tagline": "BTEC Level 3 Computing graduate (DMM, 2026) who has run a game-server hosting business, supported 100+ clients through ticket systems, and self-hosts services across Linux and Windows. Most interested in networking and cybersecurity.",
+  "status": "Open to work",
+  "aboutVisible": true,
+  "about": {
+    "paragraphs": [],
+    "skillsDisplay": "text",
+    "skills": [
+      "Networking: DNS",
+      "Domains",
+      "SSL/TLS (Cloudflare)",
+      "nginx reverse proxy",
+      "VPN (Tailscale)",
+      "UniFi",
+      "Cisco Packet Tracer",
+      "Systems: Linux / Ubuntu CLI",
+      "Windows 11",
+      "VPS hosting",
+      "Docker (learning)",
+      "Security: Password management (Bitwarden)",
+      "Two-factor authentication",
+      "VPN-based remote access",
+      "Support: Ticket-based support",
+      "Uptime monitoring",
+      "Discord moderation (Dyno, MEE6)",
+      "Programming (foundational): Python",
+      "HTML5",
+      "CSS",
+      "Java"
+    ],
+    "skillBars": [
+      {
+        "id": "sb1",
+        "name": "SKILL NAME",
+        "level": 80
+      },
+      {
+        "id": "sb2",
+        "name": "SKILL NAME",
+        "level": 60
+      }
+    ],
+    "photoLabel": "YN",
+    "photoUrl": "",
+    "photoSize": "medium",
+    "photoShape": "rounded",
+    "photoPlacement": "none"
+  },
+  "projectsVisible": true,
+  "projects": [
+    {
+      "id": "p1",
+      "category": "Open source",
+      "title": "Jay's Free Online Portfolio Templates",
+      "year": "2026",
+      "description": "An open-source web app where people sign up, build an online portfolio and CV with a live preview, and get their own page.",
+      "tags": [
+        "Node.js",
+        "Express",
+        "Web security"
+      ],
+      "link": "https://github.com/ShadowJaypeeBeast/Portfolio",
+      "mediaUrl": "",
+      "mediaType": ""
+    },
+    {
+      "id": "p2",
+      "category": "Self-hosting",
+      "title": "Self-hosted media server",
+      "year": "",
+      "description": "Jellyfin on a Windows 11 PC, published through an nginx reverse proxy on a Linux VPS over Tailscale.",
+      "tags": [
+        "Jellyfin",
+        "nginx",
+        "Tailscale"
+      ],
+      "link": "https://media.nibela.cc",
+      "mediaUrl": "",
+      "mediaType": ""
+    },
+    {
+      "id": "p3",
+      "category": "Networking",
+      "title": "Home network",
+      "year": "",
+      "description": "UniFi Dream Router 7 with a UniFi USW Flex 2.5G switch.",
+      "tags": [
+        "UniFi",
+        "2.5GbE"
+      ],
+      "link": "",
+      "mediaUrl": "",
+      "mediaType": ""
+    }
+  ],
+  "testimonialsVisible": false,
+  "testimonials": [],
+  "resumeVisible": true,
+  "resume": {
+    "pdfUrl": "",
+    "pdfVisible": true,
+    "experience": [
+      {
+        "id": "e1",
+        "category": "IT & hosting",
+        "role": "Co-Founder",
+        "org": "Beastlys Studios · Remote",
+        "period": "2017 – present",
+        "summary": "Co-founded a gaming community and grew it into a small start-up\nRun and configure Minecraft servers and plugins"
+      },
+      {
+        "id": "e2",
+        "category": "IT & hosting",
+        "role": "Founder & Support",
+        "org": "Serein Hosting · Remote",
+        "period": "May 2025 – Jan 2026",
+        "summary": "Founded and ran a Minecraft hosting business serving 100+ clients\nProvided technical support"
+      },
+      {
+        "id": "e3",
+        "category": "Hospitality",
+        "role": "Front & Back of House",
+        "org": "Nando's · Colchester, UK",
+        "period": "Oct 2024 – present",
+        "summary": "Work grill and prep stations in a high-volume kitchen\nServe customers front of house"
+      }
+    ]
+  },
+  "educationVisible": true,
+  "education": [
+    {
+      "id": "ed1",
+      "degree": "L3 BTEC Computing",
+      "school": "Colchester Institute",
+      "period": "2024 – 2026",
+      "summary": "Distinction, Merit, Merit"
+    }
+  ],
+  "contact": {
+    "email": "jp.n.alebin.business@gmail.com",
+    "links": [
+      {
+        "id": "l1",
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/jaymar-alebin-536193282",
+        "icon": "linkedin"
+      },
+      {
+        "id": "l2",
+        "label": "GitHub",
+        "url": "https://github.com/ShadowJaypeeBeast",
+        "icon": "github"
+      }
+    ]
+  },
+  "footerNote": "Colchester, UK",
+  "copyrightYear": "2026",
+  "copyrightHolder": "Jaymar Phindrei N. Alebin",
+  "customSections": [
+    {
+      "id": "cs1",
+      "title": "Languages",
+      "visible": true,
+      "body": "",
+      "media": [],
+      "items": [
+        {
+          "id": "i1",
+          "title": "English and Filipino",
+          "description": "Native"
+        },
+        {
+          "id": "i2",
+          "title": "Ilokano",
+          "description": "Conversational"
+        },
+        {
+          "id": "i3",
+          "title": "Japanese",
+          "description": "Basic"
+        }
+      ]
+    }
+  ],
+  "featured": {
+    "visible": true,
+    "title": "How media.nibela.cc reaches the internet",
+    "text": "My Jellyfin server runs at home, but no ports are open on my home network. Traffic goes through a VPS and a private Tailscale tunnel instead.",
+    "steps": [
+      {
+        "id": "s1",
+        "name": "Viewer",
+        "detail": "Any browser or the Jellyfin app",
+        "via": ""
+      },
+      {
+        "id": "s2",
+        "name": "Cloudflare",
+        "detail": "DNS for nibela.cc, SSL/TLS",
+        "via": ""
+      },
+      {
+        "id": "s3",
+        "name": "Ubuntu VPS",
+        "detail": "nginx reverse proxy, Docker",
+        "via": "Tailscale"
+      },
+      {
+        "id": "s4",
+        "name": "Home network",
+        "detail": "UniFi Dream Router 7",
+        "via": ""
+      },
+      {
+        "id": "s5",
+        "name": "Windows 11 PC",
+        "detail": "Jellyfin media server",
+        "via": ""
+      }
+    ],
+    "notes": [
+      "DNS & domain management",
+      "Reverse proxying",
+      "VPN-based remote access",
+      "No inbound ports at home"
+    ]
+  }
+}

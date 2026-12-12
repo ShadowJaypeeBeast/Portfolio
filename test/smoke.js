@@ -75,6 +75,16 @@ const ok = (name) => console.log('  ✓', name);
   await owner.post('/api/owner/users/alice', { action: 'paid-until', paidUntil: '2999-12-31' });
   r = await anon.req('/u/alice/'); assert.equal(r.status, 200);
   const pub = await r.text(); assert.match(pub, /<title>Alice &lt;\/script&gt;/); ok('paid site is live, title escaped');
+  // Control Room template: chosen per person, previewable before saving, bad values cleaned
+  saved.template = 'control-room';
+  saved.featured = { visible: true, title: 'How it works', text: '', steps: [{ id: 's1', name: 'A', detail: '', via: 'VPN' }, { id: 's2', name: 'B<img src=x onerror=alert(1)>', detail: '', via: '' }], notes: [] };
+  await alice.post('/api/admin/content', saved);
+  r = await anon.req('/u/alice/'); const cr = await r.text();
+  assert.match(cr, /templates\/control-room\/cr\.js/); assert.ok(!cr.includes('<img src=x')); ok('Control Room template serves for that person, content escaped');
+  r = await alice.req('/admin/preview?template=classic'); assert.match(await r.text(), /src="\/script\.js"/);
+  r = await alice.req('/admin/preview?template=../../server'); assert.match(await r.text(), /control-room\/cr\.js/); ok('preview can switch template; unknown names ignored');
+  saved.template = 'evil'; await alice.post('/api/admin/content', saved);
+  assert.equal((await (await alice.req('/api/admin/content')).json()).template, 'classic'); ok('unknown template falls back to Classic');
   r = await anon.req('/u/alice'); assert.equal(r.status, 301); assert.equal(r.headers.get('location'), '/u/alice/'); ok('/u/name redirects to /u/name/');
 
   // uploads
